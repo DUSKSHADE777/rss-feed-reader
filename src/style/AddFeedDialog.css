@@ -1,0 +1,96 @@
+@import "../starter/tailwind.css";
+@import "../starter/tailwind.css";
+
+.blur-backdrop {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 4;
+    transition: 0.3s ease-in-out;
+    opacity: 1;
+    backdrop-filter: blur(var(--space-1));
+}
+
+.blur-backdrop.close {
+    opacity: 0;
+}
+
+.UploadLink {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%) scale(1);
+    z-index: 5;
+    width: 25%;
+    height: fit-content;
+    background-color: var(--color-bg-secondary);
+    border-radius: var(--space-4);
+    border: solid 0.15rem var(--color-accent);
+    filter: drop-shadow(0 0 var(--space-1) var(--color-accent));
+    transition: 0.3s ease-in-out;
+    opacity: 1;
+    pointer-events: all;
+}
+
+.UploadLink.close {
+    transform:translate(-50%, -50%) scale(0.8);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.Add-link-form {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-4);
+    flex-direction: column;
+}
+
+.Add-link-form input {
+    width: 100%;
+    padding: var(--space-2) var(--space-3);
+    text-align: center;
+    color: var(--color-text-primary);
+    border-radius: var(--space-2);
+    border: solid 0.15rem var(--color-accent);
+    filter: drop-shadow(0 0 var(--space-1) var(--color-accent));
+    text-align: left;
+}
+
+.Add-link-form input:hover {
+    background-color: var(--color-bg-secondary);
+    border-color: var(--color-border-subtle);
+    color: var(--color-accent-hover);
+}
+
+.form-btns {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-4);
+
+}
+
+.form-btns button {
+    padding: var(--space-2) var(--space-4);
+    text-align: center;
+    border-radius: var(--space-2);
+    background-color: var(--color-bg-tertiary);
+    color: var(--color-text-tertiary);
+}
+
+.form-btns button:hover {
+    stroke: var(--color-accent-hover);
+    color: var(--color-accent-hover);
+    background-color: var(--color-accent-subtle);
+    border: solid var(--color-accent) 0.1rem;
+    filter: drop-shadow(0 0 var(--space-1) var(--color-accent));
+}
+.alert{
+    font-size: medium;
+    color: var(--color-error);
+    text-shadow:0 0 var(--space-1) var(--color-error);
+    margin-block:var(--space-2) ;
+}

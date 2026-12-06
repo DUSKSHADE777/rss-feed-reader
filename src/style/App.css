@@ -1,0 +1,46 @@
+@import "../starter/tokens.css";
+@import "../starter/tailwind.css";
+
+html,
+body {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    min-height: 100vh;
+    width: 100%;
+    color: var(--color-text-primary);
+    background-color: var(--color-bg-primary);
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    position: relative;
+    transition:background-color 0.7s ;
+}
+
+body.light-mode{
+  --color-bg-primary: #ffffff;
+  --color-bg-secondary: #f8f9fa;
+  --color-bg-tertiary: #f1f3f5;
+  --color-surface: #ffffff;
+  --color-border: #e1e4e8;
+  --color-border-subtle: #eceef0;
+
+  --color-text-primary: #1a1d21;
+  --color-text-secondary: #57606a;
+  --color-text-tertiary: #8b949e;
+
+  --color-accent: #2563eb;
+  --color-accent-hover: #1d4ed8;
+  --color-accent-subtle: #eff6ff;
+
+  --color-success: #16a34a;
+  --color-warning: #ca8a04;
+  --color-error: #dc2626;
+
+  --color-unread-indicator: #2563eb;
+}
+
+
+
+
+

@@ -1,0 +1,122 @@
+@import "../starter/tailwind.css";
+@import "../starter/tailwind.css";
+
+
+header {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-block-end: auto;
+    height: 10%;
+    padding: var(--space-4);
+    border-bottom: solid var(--color-border) 0.15rem;
+    z-index: 3;
+    background-color: var(--color-bg-primary);
+    transition:background-color 0.7s ;
+   
+}
+.logo{
+ transition:opacity 0.4s  ease;
+}
+.H-div-1 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+}
+
+.H-div-1 h1 {
+    font-size: var(--space-6);
+}
+
+.Section-statue {
+    padding: var(--space-1) var(--space-2);
+    text-align: center;
+    border-radius: var(--space-1);
+    background-color: var(--color-bg-tertiary);
+    color: var(--color-text-tertiary);
+}
+
+.Section-statue:hover {
+    background-color: var(--color-bg-secondary);
+    border-color: var(--color-border-subtle);
+    color: var(--color-accent-hover);
+}
+
+.Section-statue.Selected {
+    background-color: var(--color-accent-subtle);
+    border: solid var(--color-accent) 0.1rem;
+    filter: drop-shadow(0 0 var(--space-1) var(--color-accent));
+    color: var(--color-accent);
+}
+
+.H-div-2 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+}
+
+.upload {
+    padding: var(--space-1) var(--space-3);
+    text-align: center;
+    border-radius: var(--space-1);
+    background-color: var(--color-bg-tertiary);
+    color: var(--color-text-tertiary);
+    border: solid var(--color-border) 0.15rem;
+}
+
+.profile {
+    padding: var(--space-2);
+    text-align: center;
+    border-radius: var(--space-6);
+    background-color: var(--color-bg-tertiary);
+    color: var(--color-text-tertiary);
+    border: solid var(--color-border) 0.15rem;
+}
+
+.upload:hover,
+.profile:hover {
+    background-color: var(--color-bg-secondary);
+    border-color: var(--color-border-subtle);
+    color: var(--color-accent-hover);
+}
+
+.Searching-div {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.Searching-div input {
+    width: 100%;
+    padding: var(--space-1) var(--space-3);
+    text-align: center;
+    color: var(--color-text-primary);
+    border-radius: var(--space-2);
+    border: solid 0.15rem var(--color-accent);
+    filter: drop-shadow(0 0 var(--space-1) var(--color-accent));
+
+}
+.Searching-div input:hover{
+    background-color: var(--color-bg-secondary);
+    border-color: var(--color-border-subtle);
+    color: var(--color-accent-hover); 
+}
+.Search-label {
+    position: absolute;
+    left: var(--space-1);
+}
+.Search-label svg {
+    inset: 0;
+    margin: auto;
+     stroke: var(--color-accent);
+}
+main{
+    width: 75%;
+    height: auto;
+    margin-inline-start: auto;
+    transition:background-color 0.7s;
+}

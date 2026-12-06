@@ -1,0 +1,46 @@
+import type { FeedGroup, feeds } from "../types/types"
+
+export const key="Links"
+export function setUrlFeed(url:string,Sourcename:string,pinned:boolean)
+{
+const current=getUrlFeed()
+const newItem={url,Sourcename,pinned}
+const update=[...current,newItem]
+localStorage.setItem(key,JSON.stringify(update))
+}
+
+
+
+export function getUrlFeed()
+{   
+    try {
+    const savedLinks=localStorage.getItem(key)
+    if(savedLinks!==null)
+    {
+        const TOJSON:{url:string,Sourcename:string,pinned:boolean}[]=JSON.parse(savedLinks)
+        return TOJSON
+    }
+    else{
+        throw new Error
+    }
+    } catch (error) {
+        console.log(error)
+        return []
+    }
+    
+}
+export function RemoveUrlFeed(Sourcename:string,Aside:FeedGroup[],FeedCards:feeds[])
+{
+//local storage
+const current:{url:string,Sourcename:string}[]=getUrlFeed()
+localStorage.removeItem(key)
+const update=current.filter((item:{url:string,Sourcename:string})=>{return item.Sourcename!==Sourcename})
+localStorage.setItem(key,JSON.stringify(update))
+//CATEGORIES sidebar
+const item1=Aside.filter((item)=>{return item.name!==Sourcename})
+//Feed cards 
+const item2=FeedCards.filter((item)=>{return item.sourceName!==Sourcename})
+
+
+return {item1,item2}
+}

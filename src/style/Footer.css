@@ -1,0 +1,19 @@
+@import "../starter/tailwind.css";
+@import "../starter/tailwind.css";
+
+footer{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 25%;
+    height: auto;
+    background-color: var(--color-bg-secondary);
+    z-index: 3;
+    transition:background-color 0.7s;
+    font-size: var(--text-xs);
+    border-right: solid var(--color-border) 0.15rem;
+}
+footer a{
+color: var(--color-accent);
+filter: drop-shadow(0 0 var(--space-1) var(--color-accent));  
+}
