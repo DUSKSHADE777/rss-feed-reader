@@ -1,7 +1,7 @@
 import type { Category, feeds } from "../types/types";
 
 
-export function FormingRevers(array:feeds[],SourceName:string,url:string,pinned:boolean)
+export function FormingRevers(array:feeds[],SourceName:string,url:string,pinned:boolean,NewNumber:number)
 {
   const Addition: Category[] = [];
    
@@ -15,7 +15,7 @@ export function FormingRevers(array:feeds[],SourceName:string,url:string,pinned:
     }
 
     if (!exists) {
-      Addition.push({ name: array[i].Categoryname, feeds: [] });
+      Addition.push({ name: array[i].Categoryname, feeds: [], newNumber:NewNumber});
     }
   }
     
@@ -35,5 +35,6 @@ export function FormingRevers(array:feeds[],SourceName:string,url:string,pinned:
   url:url,
   pinned:pinned,
   sections: Addition,
+  newNumber:NewNumber,
 };
 }

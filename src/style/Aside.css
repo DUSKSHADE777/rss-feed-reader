@@ -13,36 +13,42 @@ aside {
     flex-direction: column;
     text-align: left;
     z-index: 2;
-
     max-height: 90%;
     transition: background-color 0.7s;
 }
 
 aside svg {
     stroke: var(--color-text-primary);
+   
 }
 
 aside nav {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    margin-block-end: 11rem;
+}
+.aside-scroll{
     overflow-x: hidden;
     overflow-y: auto;
+    width: 95%;
+    max-height: 50vh;
 }
-
-aside nav::-webkit-scrollbar {
+.aside-scroll::-webkit-scrollbar {
     width: var(--space-2);
 }
-
-aside nav::-webkit-scrollbar-track {
+.aside-scroll::-webkit-scrollbar-track {
     background: transparent;
-    margin-block: var(--space-2);
-    margin-inline-start: var(--space-2);
+    margin-block: var(--space-3);
 }
 
-aside nav::-webkit-scrollbar-thumb {
+.aside-scroll::-webkit-scrollbar-thumb {
     background-color: var(--color-accent-subtle);
     border-radius: var(--space-4);
 }
 
-aside nav::-webkit-scrollbar-thumb:hover {
+.aside-scroll::-webkit-scrollbar-thumb:hover {
     background-color: var(--color-accent-hover);
 }
 
@@ -72,7 +78,7 @@ aside hr {
     background-color: var(--color-accent-subtle);
     color: var(--color-accent);
     border: solid var(--color-accent) 0.1rem;
-    filter: drop-shadow(0 0 var(--space-1) var(--color-accent));
+         box-shadow: 0 0 var(--space-2) var(--color-accent);
 }
 
 .All-saved {
@@ -82,9 +88,7 @@ aside hr {
     width: 100%;
 }
 
-.All-saved p:nth-of-type(2) {
-    color: var(--color-text-tertiary);
-}
+
 
 .CATEGORIES {
     color: var(--color-text-tertiary);
@@ -97,8 +101,14 @@ aside nav {
 .category-group {
     width: 100%;
     gap: var(--space-1);
+    border-radius: var(--space-3);
 }
-
+.category-group.Selected {
+    background-color: var(--color-accent-subtle);
+    color: var(--color-accent);
+    border: solid var(--color-accent) 0.1rem;
+     box-shadow: 0 0 var(--space-1) var(--color-accent);
+}
 .category-title-div {
     display: flex;
     align-items: center;
@@ -173,12 +183,18 @@ aside nav {
     position: relative;
     margin-inline-end: var(--space-2);
 }
-
+.new-items-count{
+    position: absolute;
+    color: var(--color-accent);
+    font-size: small;
+    right: var(--space-4);   
+}
 .li-feed:hover {
     color: var(--color-accent-hover);
     background-color: var(--color-accent-subtle);
     border: solid var(--color-accent) 0.1rem;
-    filter: drop-shadow(0 0 var(--space-1) var(--color-accent));
+         box-shadow: 0 0 var(--space-1) var(--color-accent);
+
 }
 
 .feeds-dot {
@@ -209,6 +225,10 @@ aside nav {
 .li-feed:hover .feed-title-rest {
     opacity: 1;
 }
+
+
+
+
 
 .more-options-div {
     display: flex;
@@ -243,7 +263,8 @@ aside nav {
     color: var(--color-accent-hover);
     background-color: var(--color-accent-subtle);
     border: solid var(--color-accent) 0.1rem;
-    filter: drop-shadow(0 0 var(--space-1) var(--color-accent));
+       box-shadow: 0 0 var(--space-1) var(--color-accent);
+
 }
 
 .options-list {
@@ -260,7 +281,8 @@ aside nav {
     border-radius: var(--space-2);
     padding: var(--space-2);
     border: solid var(--color-accent) 0.1rem;
-    filter: drop-shadow(0 0 var(--space-1) var(--color-accent));
+     box-shadow: 0 0 var(--space-1) var(--color-accent);
+
     background-color: var(--color-bg-tertiary);
     opacity: 0;
     visibility: hidden;
@@ -321,7 +343,6 @@ aside nav {
     width: 100%;
     transform: scale(0.75);
     transition: opacity 0.4s ease, transform 0.4s ease, visibility 0.4s;
-
 }
 
 .Rename-div.Open {
@@ -346,7 +367,8 @@ aside nav {
     width: 100%;
     outline: none;
     border: solid 0.15rem var(--color-accent);
-    filter: drop-shadow(0 0 var(--space-1) var(--color-accent));
+     box-shadow: 0 0 var(--space-1) var(--color-accent);
+
 }
 
 .Rename-div-btns {
@@ -363,13 +385,14 @@ aside nav {
     background-color: var(--color-bg-tertiary);
     color: var(--color-text-tertiary);
     transition:background-color 0.5s;
-        margin-block-start:var(--space-6) ;
+    margin-block-start:var(--space-6) ;
 }
 .Rename-div-btns button:hover{
     background-color: var(--color-bg-secondary);
     border-color: var(--color-border-subtle);
     color: var(--color-text-primary);
-    filter: drop-shadow(0 0 var(--space-1) var(--color-accent));
+     box-shadow: 0 0 var(--space-1) var(--color-accent);
+
 
 }
 .RenameStatues{

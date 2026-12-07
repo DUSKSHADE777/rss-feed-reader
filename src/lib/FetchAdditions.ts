@@ -13,7 +13,7 @@ export const FetchAdditions = async (url:string) => {
 
     
     const items = doc.querySelectorAll("item, entry");
-    const sourceName= doc.querySelector("channel > title")?.textContent.trim()||""
+    const sourceName= doc.querySelector("channel > title")?.textContent.trim()
 
     console.log(items)
     
@@ -24,5 +24,8 @@ export const FetchAdditions = async (url:string) => {
   } catch (error) {
     console.log(error);
     throw error
+
+
+    
   }
 };

@@ -1,5 +1,5 @@
 import { GetHoursAgo } from "./GetHoursAgo";
-
+import type { modernity } from "../types/types";
 export function Forming(
   array: NodeListOf<Element>,
   sourceName?: string,
@@ -21,6 +21,14 @@ export function Forming(
 
     const date = item.querySelector("pubDate, published")?.textContent || "";
 
+    const categories = Array.from(item.querySelectorAll("category"))
+      .map((cat) => cat.textContent?.trim() || "")
+      .filter(Boolean);
+    const category = categories[0] ?? "Others"; //fix: pick first non-empty category
+
+   const Modernity:modernity="Old"
+
+
     return {
       title: item.querySelector("title")?.textContent || "",
       link: item.querySelector("link")?.textContent || "",
@@ -29,11 +37,11 @@ export function Forming(
       author: item.querySelector("creator, author")?.textContent || "",
       guid: item.querySelector("guid")?.textContent || "",
       description: firstParagraph,
-      sourceName:item.querySelector("credit")?.textContent  || sourceName || "",
+      sourceName: item.querySelector("credit")?.textContent || sourceName || "",
       imageSrc: imageSrc,
       imageAlt: imageAlt,
-      Categoryname:
-      Categoryname || item.querySelector("category")?.textContent || "",
+      Categoryname: Categoryname || category || "others...",
+      Modernity: Modernity,
     };
   });
   return article;

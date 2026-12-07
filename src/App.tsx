@@ -30,9 +30,9 @@ function App() {
   useEffect(() => {
     if (!hasLoaded.current) {
       hasLoaded.current = true;
-Refresh().then(({ feed, aside }) => {
-  setFeed(feed);
-  setSelected(aside);
+Refresh().then(({ newFeeds, newGroup }) => {
+  setFeed(newFeeds);
+  setSelected(newGroup);
 });
 
 

@@ -1,7 +1,8 @@
-export type Items = "All" | "Saved";
+export type Items = "All" | "Saved"| "Other";
 export type PatternType = "Normal" | "Reversed" | "grid";
 export type selectedCategory = "Feed" | "Digest" | "Discover";
 export type Theme = "Dark" | "Light";
+export type   modernity="New" | "Old";
 export interface feeds {
   title: string;
   link: string;
@@ -14,10 +15,12 @@ export interface feeds {
   Categoryname: string;
   imageSrc: string;
   imageAlt: string;
+  Modernity:modernity;
 }
 
 export interface Category {
   name: string;
+  newNumber:number;
   feeds: feeds[];
 }
 export type FeedGroup = {
@@ -25,4 +28,6 @@ export type FeedGroup = {
   url: string;
   pinned: boolean;
   sections: Category[];
+  newNumber:number;
+
 };

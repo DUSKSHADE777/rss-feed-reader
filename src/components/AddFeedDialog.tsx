@@ -3,7 +3,7 @@ import { FetchAdditions } from "../lib/FetchAdditions";
 import type { feeds ,FeedGroup} from "../types/types";
 import { FormingRevers } from "../lib/FormingRevers";
 import {setUrlFeed}from"../lib/ٍSavedFeeds"
-import { getUrlFeed } from "../lib/ٍSavedFeeds";
+import { getUrlFeed,setFeeds } from "../lib/ٍSavedFeeds";
 type UploadLinkProps = {
   onAdd: (url: string) => Promise<string>;
   setUploadIsOpen: React.Dispatch<React.SetStateAction<boolean>>;
@@ -60,7 +60,7 @@ export function UploadLink({
       return;
     }
     const lsArray=getUrlFeed()
-    const check:boolean=lsArray.some((items)=>items.Sourcename===currentFeed[0].sourceName)
+    const check:boolean=lsArray.some((items)=>items.url===ok)
 if(check)
 {
       setStatus("error");
@@ -70,9 +70,10 @@ if(check)
     setStatus("idle")
     setUploadIsOpen(false); 
     setFeed((prev)=>[...prev,...currentFeed])
-    const AsideForming=FormingRevers(currentFeed,currentFeed[0].sourceName,ok,false)
-    setSelected((prev)=>[...prev,AsideForming])
-    setUrlFeed(AsideForming.url,AsideForming.name,AsideForming.pinned)
+    setFeeds(currentFeed)//loaclstorage
+    const AsideForming=FormingRevers(currentFeed,currentFeed[0].sourceName,ok,false,0)
+    setUrlFeed(AsideForming.url,AsideForming.name,AsideForming.pinned,AsideForming.newNumber)//localstorage
+    setSelected((prev)=>[...prev,AsideForming])//sidebar
     setValue("")
     
   }

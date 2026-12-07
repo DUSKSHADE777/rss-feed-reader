@@ -1,10 +1,10 @@
 import type { FeedGroup, feeds } from "../types/types"
 
 export const key="Links"
-export function setUrlFeed(url:string,Sourcename:string,pinned:boolean)
+export function setUrlFeed(url:string,Sourcename:string,pinned:boolean,newNumber:number)
 {
 const current=getUrlFeed()
-const newItem={url,Sourcename,pinned}
+const newItem={url,Sourcename,pinned,newNumber}
 const update=[...current,newItem]
 localStorage.setItem(key,JSON.stringify(update))
 }
@@ -17,7 +17,7 @@ export function getUrlFeed()
     const savedLinks=localStorage.getItem(key)
     if(savedLinks!==null)
     {
-        const TOJSON:{url:string,Sourcename:string,pinned:boolean}[]=JSON.parse(savedLinks)
+        const TOJSON:{url:string,Sourcename:string,pinned:boolean,newNumber:number}[]=JSON.parse(savedLinks)
         return TOJSON
     }
     else{
@@ -44,3 +44,52 @@ const item2=FeedCards.filter((item)=>{return item.sourceName!==Sourcename})
 
 return {item1,item2}
 }
+export  const key2="feeds"
+
+export function setFeeds(Feeds:feeds[])
+{
+  const current=getUrlFeed()
+  const newItem={Feeds}
+  const update=[...current,newItem]
+  localStorage.setItem(key2,JSON.stringify(update))
+}
+
+export function getFeeds()
+{   
+    try {
+    const savedLinks=localStorage.getItem(key2)
+    if(savedLinks!==null)
+    {
+        const TOJSON:feeds[]=JSON.parse(savedLinks)
+        return TOJSON
+    }
+    else{
+        throw new Error
+    }
+    } catch (error) {
+        console.log(error)
+        return []
+    }
+    
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

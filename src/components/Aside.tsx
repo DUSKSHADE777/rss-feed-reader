@@ -1,8 +1,8 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect} from "react";
 import { getColorByName } from "../lib/getColorByName";
 import type { Items, PatternType, feeds, FeedGroup } from "../types/types";
 import { AllItem } from "../lib/FetchAllItems";
-import { handleOnclick_Aside } from "../lib/HandleOnclick_Aside";
+import { handleOnclickGategroy,handleOnclickGroup } from "../lib/HandleOnclick_Aside";
 import { RemoveUrlFeed } from "../lib/ٍSavedFeeds";
 import { Pin } from "../lib/Pin";
 import { RenameComponent } from "./Rename";
@@ -34,7 +34,7 @@ export function Aside({
 
   const [OpenRename, setOpenRename] = useState<boolean>(false);
   const anyMenuOpen = MoreOptions.some(Boolean);
-
+const [selectedGroupUrl, setSelectedGroupUrl] = useState<string>(""); 
   useEffect(() => {
     setOpenCategories(() => new Array(selected.length).fill(false));
     setMoreOptions(() => new Array(selected.length).fill(false));
@@ -62,6 +62,7 @@ export function Aside({
         onClick={() => {
           setItems("All");
           AllItem(Pattern, selected).then(setFeed);
+          setSelectedGroupUrl("");
         }}
         className={`aside-btn ${Items === "All" ? "Selected" : ""}`}
       >
@@ -88,6 +89,8 @@ export function Aside({
         type="button"
         onClick={() => {
           setItems("Saved");
+          setSelectedGroupUrl("");
+
         }}
         className={`aside-btn ${Items === "Saved" ? "Selected" : ""}`}
       >
@@ -112,9 +115,18 @@ export function Aside({
       </button>
       <hr />
       <p className="CATEGORIES">CATEGORIES</p>
+      <div className="aside-scroll">
       <nav>
         {selected.map((group: FeedGroup, groupIndex: number) => (
-          <div key={group.name} className="category-group">
+          <div key={group.name} className={`category-group ${selectedGroupUrl === group.url ? "Selected" : ""}`}
+                                onClick={(e) => {
+                      handleOnclickGroup( group.url).then(
+                        (item) => setFeed(item ?? []),
+                      );
+                      e.stopPropagation();
+                      setSelectedGroupUrl(group.url);
+                      setItems("Other");
+                    }}>
             <div className="category-title-div">
               <p className="category-title">
                 <span
@@ -124,6 +136,9 @@ export function Aside({
                 {group.name}
               </p>
               <div className={`more-options-div`}>
+                {selected[groupIndex].newNumber > 0 && (
+                  <p>{selected[groupIndex].newNumber}</p>
+                )}
                 {selected[groupIndex].pinned && (
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
@@ -235,9 +250,9 @@ export function Aside({
                             height="24"
                             viewBox="0 0 24 24"
                             fill="none"
-                            stroke-width="1.5"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
+                            strokeWidth="1.5"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
                           >
                             <path d="M12 17v5" />
                             <path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z" />
@@ -250,9 +265,9 @@ export function Aside({
                             viewBox="0 0 24 24"
                             fill="none"
                             stroke="#ffffff"
-                            stroke-width="1.5"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
+                            strokeWidth="1.5"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
                           >
                             <path d="M12 17v5" />
                             <path d="M15 9.34V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H7.89" />
@@ -275,9 +290,9 @@ export function Aside({
                           height="24"
                           viewBox="0 0 24 24"
                           fill="none"
-                          stroke-width="1.5"
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
+                          strokeWidth="1.5"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
                         >
                           <path d="M13 21h8" />
                           <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" />
@@ -305,9 +320,9 @@ export function Aside({
                           viewBox="0 0 24 24"
                           fill="none"
                           stroke="#ffffff"
-                          stroke-width="1.5"
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
+                          strokeWidth="1.5"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
                         >
                           <path d="M10 11v6" />
                           <path d="M14 11v6" />
@@ -327,19 +342,21 @@ export function Aside({
             >
               <ul
                 className={`ul-feeds ${openCategories[groupIndex] ? "open" : ""}`}
+
               >
                 {group.sections.map((category) => (
                   <li
                     key={category.name}
                     className={`li-feed`}
                     onClick={(e) => {
-                      handleOnclick_Aside(category.name, group.url).then(
+                      handleOnclickGategroy(category.name, group.url).then(
                         (item) => setFeed(item ?? []),
                       );
                       e.stopPropagation();
                     }}
                   >
-                    <span
+                    
+                                              <span
                       className="feeds-dot"
                       style={{ backgroundColor: getColorByName(category.name) }}
                     >
@@ -354,6 +371,10 @@ export function Aside({
                     {category.name.length > 12 && (
                       <p className={`feed-title-rest`}>{category.name}</p>
                     )}
+                      
+                      {category.newNumber > 0 && (
+                        <p className="new-items-count">{category.newNumber}</p>
+                      )}
                   </li>
                 ))}
               </ul>
@@ -361,6 +382,8 @@ export function Aside({
           </div>
         ))}
       </nav>
+      </div>
+
 
       <hr />
       <p className="feed-statue">{/*for feeds statue*/}</p>
