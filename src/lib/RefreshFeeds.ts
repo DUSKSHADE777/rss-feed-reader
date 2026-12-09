@@ -3,7 +3,6 @@ import { FetchAdditions } from "./FetchAdditions"
 import type { FeedGroup, feeds } from "../types/types"
 import { sorting } from "./Sorting"
 import { FormingRevers } from "./FormingRevers"
-import { WhatIsNew } from "./WhatIsNew"
 export async function  Refresh()
 {   
 
@@ -29,7 +28,6 @@ export async function  Refresh()
 
 
   const items= results.flatMap((result) => result ?? []);
-  const feeds:feeds[]=sorting(items)
-   const { newFeeds, newGroup }=WhatIsNew(feeds,aside)
-  return { newFeeds, newGroup }
+  const feed:feeds[]=sorting(items)
+  return {feed,aside}
 }

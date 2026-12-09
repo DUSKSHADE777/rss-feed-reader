@@ -6,15 +6,18 @@ type FeedCardProps = {
   Pattern: PatternType;
   UserInput: string;
   Feed: feeds[];
+  totalNew:number
 };
 
 export function FeedCard({
   Pattern,
   UserInput,
   Feed,
+  totalNew,
 }: FeedCardProps) {
   return (
-    <section
+    <section className={`margin-control ${totalNew>0?"":"extended"}`}>
+    <div
       className={`feeds-display ${Pattern ==="grid" ? "change2BY2" : ""}`}
     >
       {/*===================all feeds here==========================*/}
@@ -87,6 +90,8 @@ export function FeedCard({
           )}
         </div>
       ))}
+    </div>
     </section>
+
   );
 }

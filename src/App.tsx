@@ -8,6 +8,7 @@ import "./style/AddFeedDialog.css";
 import type { FeedGroup, Items, PatternType, feeds, selectedCategory } from "./types/types";
 import { ValidateFeed } from "./lib/ValidateFeed";
 import { Refresh } from "./lib/RefreshFeeds";
+import{getLastVisit, saveLastVisit}from"./lib/ٍSavedFeeds"
 /*import { AllItem } from "./lib/FetchAllItems";*/
 import { Aside } from "./components/Aside";
 import { Header } from "./components/Header";
@@ -15,6 +16,7 @@ import { Footer } from "./components/Footer";
 import { FeedCard } from "./components/FeedCard";
 import { Toolbar } from "./components/Toolbar";
 import { UploadLink } from "./components/AddFeedDialog";
+import { IsNew } from "./lib/IsNew";
 function App() {
   //Upload
   const [UploadIsOpen, setUploadIsOpen] = useState<boolean>(false);
@@ -25,20 +27,24 @@ function App() {
   const [UserInput, setUserInput] = useState<string>("");
   const [selected, setSelected] = useState<FeedGroup[]>([]);
   const [Feed, setFeed] = useState<feeds[]>([]);
+  const [lastVisit] = useState(() => getLastVisit())
+  const [totalNew, setTotalNew] = useState<number>(0);
   const hasLoaded = useRef(false);
 
   useEffect(() => {
     if (!hasLoaded.current) {
       hasLoaded.current = true;
-Refresh().then(({ newFeeds, newGroup }) => {
-  setFeed(newFeeds);
-  setSelected(newGroup);
+Refresh().then(({ feed, aside }) => {
+const result=IsNew(feed, aside, lastVisit)
+  setFeed(result.Feed);
+  setSelected(result.Group);
+  setTotalNew(result.totalNew);
 });
 
+saveLastVisit()
 
-
-    }
-  }, []);
+}
+    },[]);
   
 
   return (
@@ -64,16 +70,19 @@ Refresh().then(({ newFeeds, newGroup }) => {
 
       <main>
         <Toolbar
+        setSelected={setSelected}
           setPattern={setPattern}
           setFeed={setFeed}
           Pattern={Pattern}
           selected={selected}
+          totalNew={totalNew}
         ></Toolbar>
 
         <FeedCard
           Pattern={Pattern}
           UserInput={UserInput}
           Feed={Feed}
+          totalNew={totalNew}
         ></FeedCard>
       </main>
       <Footer></Footer>

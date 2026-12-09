@@ -1,9 +1,12 @@
-import { useState, useEffect} from "react";
+import { useState, useEffect } from "react";
 import { getColorByName } from "../lib/getColorByName";
 import type { Items, PatternType, feeds, FeedGroup } from "../types/types";
 import { AllItem } from "../lib/FetchAllItems";
-import { handleOnclickGategroy,handleOnclickGroup } from "../lib/HandleOnclick_Aside";
-import { RemoveUrlFeed } from "../lib/ٍSavedFeeds";
+import {
+  handleOnclickGategroy,
+  handleOnclickGroup,
+} from "../lib/HandleOnclick_Aside";
+import { RemoveUrlFeed} from "../lib/ٍSavedFeeds";
 import { Pin } from "../lib/Pin";
 import { RenameComponent } from "./Rename";
 type AsideProps = {
@@ -34,26 +37,23 @@ export function Aside({
 
   const [OpenRename, setOpenRename] = useState<boolean>(false);
   const anyMenuOpen = MoreOptions.some(Boolean);
-const [selectedGroupUrl, setSelectedGroupUrl] = useState<string>(""); 
+  const [selectedGroupUrl, setSelectedGroupUrl] = useState<string>("");
   useEffect(() => {
     setOpenCategories(() => new Array(selected.length).fill(false));
     setMoreOptions(() => new Array(selected.length).fill(false));
   }, [selected.length]);
 
   useEffect(() => {
-  function handler(e: MouseEvent) {
-    const target = e.target as Element;
-    if (target.closest(".options-list, .more-Option-onclick")) return;
-    setMoreOptions((prev) => prev.map(() => false));
-    setOpenRename(false);
-  }
+    function handler(e: MouseEvent) {
+      const target = e.target as Element;
+      if (target.closest(".options-list, .more-Option-onclick")) return;
+      setMoreOptions((prev) => prev.map(() => false));
+      setOpenRename(false);
+    }
 
-  document.addEventListener("mousedown", handler);
-  return () => document.removeEventListener("mousedown", handler);
+    document.addEventListener("mousedown", handler);
+    return () => document.removeEventListener("mousedown", handler);
   }, []);
-
-
-
 
   return (
     <aside>
@@ -63,6 +63,7 @@ const [selectedGroupUrl, setSelectedGroupUrl] = useState<string>("");
           setItems("All");
           AllItem(Pattern, selected).then(setFeed);
           setSelectedGroupUrl("");
+          setOpenCategories((prev) => prev.map(() => false));
         }}
         className={`aside-btn ${Items === "All" ? "Selected" : ""}`}
       >
@@ -90,7 +91,7 @@ const [selectedGroupUrl, setSelectedGroupUrl] = useState<string>("");
         onClick={() => {
           setItems("Saved");
           setSelectedGroupUrl("");
-
+          setOpenCategories((prev) => prev.map(() => false));
         }}
         className={`aside-btn ${Items === "Saved" ? "Selected" : ""}`}
       >
@@ -116,134 +117,176 @@ const [selectedGroupUrl, setSelectedGroupUrl] = useState<string>("");
       <hr />
       <p className="CATEGORIES">CATEGORIES</p>
       <div className="aside-scroll">
-      <nav>
-        {selected.map((group: FeedGroup, groupIndex: number) => (
-          <div key={group.name} className={`category-group ${selectedGroupUrl === group.url ? "Selected" : ""}`}
-                                onClick={(e) => {
-                      handleOnclickGroup( group.url).then(
-                        (item) => setFeed(item ?? []),
+        <nav>
+          {selected.map((group: FeedGroup, groupIndex: number) => (
+            <div
+              key={group.name}
+              className={`category-group ${selectedGroupUrl === group.url ? "Selected" : ""}`}
+              onClick={(e) => {
+                handleOnclickGroup(group.url).then((item) =>
+                  setFeed(item ?? []),
+                );
+                e.stopPropagation();
+                setSelectedGroupUrl(group.url);
+                setItems("Other");
+              }}
+            >
+              <div className="category-title-div">
+                <p className="category-title">
+                  <span
+                    className="category-dot"
+                    style={{ backgroundColor: getColorByName(group.name) }}
+                  />
+                  {group.name}
+                </p>
+                <div className={`more-options-div`}>
+                  {selected[groupIndex].newNumber > 0 && (
+                    <p>{selected[groupIndex].newNumber}</p>
+                  )}
+                  {selected[groupIndex].pinned && (
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="24"
+                      height="24"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      strokeWidth="1.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      className={`pin-svg`}
+                    >
+                      <path d="M12 17v5" />
+                      <path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z" />
+                    </svg>
+                  )}
+                  <button
+                    onClick={() => {
+                      setOpenCategories((prev) =>
+                        prev.map((isOpen, idx) =>
+                          idx === groupIndex ? !isOpen : isOpen,
+                        ),
                       );
-                      e.stopPropagation();
-                      setSelectedGroupUrl(group.url);
-                      setItems("Other");
-                    }}>
-            <div className="category-title-div">
-              <p className="category-title">
-                <span
-                  className="category-dot"
-                  style={{ backgroundColor: getColorByName(group.name) }}
-                />
-                {group.name}
-              </p>
-              <div className={`more-options-div`}>
-                {selected[groupIndex].newNumber > 0 && (
-                  <p>{selected[groupIndex].newNumber}</p>
-                )}
-                {selected[groupIndex].pinned && (
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="24"
-                    height="24"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    strokeWidth="1.5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    className={`pin-svg`}
-
+                    }}
                   >
-                    <path d="M12 17v5" />
-                    <path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z" />
-                  </svg>
-                )}
-                <button         onClick={() => {
-                    setOpenCategories((prev) =>
-                      prev.map((isOpen, idx) =>
-                        idx === groupIndex ? !isOpen : isOpen,
-                      ),
-                    );
-                  }}
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="24"
+                      height="24"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="#ffffff"
+                      strokeWidth="1.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      className={`drop-menu-onclick ${openCategories[groupIndex] ? "flip" : ""}`}
+                    >
+                      <path d="m6 9 6 6 6-6" />
+                    </svg>
+                  </button>
+
+                  <button
+                    type="button"
+                    className={"more-Option-onclick"}
+                    disabled={anyMenuOpen && !MoreOptions[groupIndex]}
+                    onClick={() => {
+                      setMoreOptions((prev) =>
+                        prev.map((_, idx) =>
+                          idx === groupIndex ? true : false,
+                        ),
+                      );
+                    }}
                   >
-                                  <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="24"
-                  height="24"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="#ffffff"
-                  strokeWidth="1.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className={`drop-menu-onclick ${openCategories[groupIndex] ? "flip" : ""}`}
-          
-                >
-                  <path d="m6 9 6 6 6-6" />
-                </svg>
-                </button>
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="24"
+                      height="24"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="#ffffff"
+                      strokeWidth="1.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
+                      <circle cx="12" cy="12" r="1" />
+                      <circle cx="19" cy="12" r="1" />
+                      <circle cx="5" cy="12" r="1" />
+                    </svg>
+                  </button>
 
-
-                <button
-                  type="button"
-                  className={"more-Option-onclick"}
-                  disabled={anyMenuOpen && !MoreOptions[groupIndex]}
-                  onClick={() => {
-                    setMoreOptions((prev) =>
-                      prev.map((_, idx) => (idx === groupIndex ? true : false)),
-                    );
-                  }}
-                >
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="24"
-                    height="24"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="#ffffff"
-                    strokeWidth="1.5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
+                  <div
+                    className={`options-list ${MoreOptions[groupIndex] ? "Open" : ""}`}
                   >
-                    <circle cx="12" cy="12" r="1" />
-                    <circle cx="19" cy="12" r="1" />
-                    <circle cx="5" cy="12" r="1" />
-                  </svg>
-                </button>
+                    {OpenRename ? (
+                      <RenameComponent
+                        OpenRename={OpenRename}
+                        setOpenRename={setOpenRename}
+                        groupIndex={groupIndex}
+                        selected={selected}
+                        setSelected={setSelected}
+                        setMoreOptions={setMoreOptions}
+                      />
+                    ) : (
+                      <div>
+                        <button
+                          type="button"
+                          className={`options-list-btn`}
+                          onClick={() => {
+                            console.log(selected[groupIndex].pinned);
+                            const rect = Pin(
+                              selected[groupIndex].pinned,
+                              group.name,
+                              selected,
+                            );
 
-                <div
-                  className={`options-list ${MoreOptions[groupIndex] ? "Open" : ""}`}
-            
-                >
-                  {OpenRename ? (
-                    <RenameComponent
-                      OpenRename={OpenRename}
-                      setOpenRename={setOpenRename}
-                      groupIndex={groupIndex}
-                      selected={selected}
-                      setSelected={setSelected}
-                      setMoreOptions={setMoreOptions}
-                    />
-                  ) : (
-                    <div>
-                      <button
-                        type="button"
-                        className={`options-list-btn`}
-                        onClick={() => {
-                          console.log(selected[groupIndex].pinned);
-                          const rect = Pin(
-                            selected[groupIndex].pinned,
-                            group.name,
-                            selected,
-                          );
-
-                          console.log(rect.map((g) => [g.pinned]));
-                          setSelected(rect);
-                          setMoreOptions((item) => item.map(() => false));
-                        }}
-                      >
-                        <p>
-                          {!selected[groupIndex].pinned ? "Pin" : "Pin-off"}
-                        </p>
-                        {!selected[groupIndex].pinned ? (
+                            console.log(rect.map((g) => [g.pinned]));
+                            setSelected(rect);
+                            setMoreOptions((item) => item.map(() => false));
+                          }}
+                        >
+                          <p>
+                            {!selected[groupIndex].pinned ? "Pin" : "Pin-off"}
+                          </p>
+                          {!selected[groupIndex].pinned ? (
+                            <svg
+                              xmlns="http://www.w3.org/2000/svg"
+                              width="24"
+                              height="24"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              strokeWidth="1.5"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                            >
+                              <path d="M12 17v5" />
+                              <path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z" />
+                            </svg>
+                          ) : (
+                            <svg
+                              xmlns="http://www.w3.org/2000/svg"
+                              width="24"
+                              height="24"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="#ffffff"
+                              strokeWidth="1.5"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                            >
+                              <path d="M12 17v5" />
+                              <path d="M15 9.34V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H7.89" />
+                              <path d="m2 2 20 20" />
+                              <path d="M9 9v1.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h11" />
+                            </svg>
+                          )}
+                        </button>
+                        <button
+                          type="button"
+                          className={`options-list-btn`}
+                          onClick={() => {
+                            setOpenRename(true);
+                          }}
+                        >
+                          <p>Rename</p>
                           <svg
                             xmlns="http://www.w3.org/2000/svg"
                             width="24"
@@ -254,10 +297,25 @@ const [selectedGroupUrl, setSelectedGroupUrl] = useState<string>("");
                             strokeLinecap="round"
                             strokeLinejoin="round"
                           >
-                            <path d="M12 17v5" />
-                            <path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z" />
+                            <path d="M13 21h8" />
+                            <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" />
                           </svg>
-                        ) : (
+                        </button>
+                        <hr />
+                        <button
+                          type="button"
+                          className={`options-list-Delete`}
+                          onClick={() => {
+                            const rect = RemoveUrlFeed(
+                              group.name,
+                              selected,
+                              Feed,
+                            );
+                            setSelected(rect.item1);
+                            setFeed(rect.item2);
+                          }}
+                        >
+                          <p>Delete</p>
                           <svg
                             xmlns="http://www.w3.org/2000/svg"
                             width="24"
@@ -269,121 +327,65 @@ const [selectedGroupUrl, setSelectedGroupUrl] = useState<string>("");
                             strokeLinecap="round"
                             strokeLinejoin="round"
                           >
-                            <path d="M12 17v5" />
-                            <path d="M15 9.34V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H7.89" />
-                            <path d="m2 2 20 20" />
-                            <path d="M9 9v1.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h11" />
+                            <path d="M10 11v6" />
+                            <path d="M14 11v6" />
+                            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
+                            <path d="M3 6h18" />
+                            <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
                           </svg>
-                        )}
-                      </button>
-                      <button
-                        type="button"
-                        className={`options-list-btn`}
-                        onClick={() => {
-                          setOpenRename(true);
-                        }}
-                      >
-                        <p>Rename</p>
-                        <svg
-                          xmlns="http://www.w3.org/2000/svg"
-                          width="24"
-                          height="24"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          strokeWidth="1.5"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        >
-                          <path d="M13 21h8" />
-                          <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" />
-                        </svg>
-                      </button>
-                      <hr />
-                      <button
-                        type="button"
-                        className={`options-list-Delete`}
-                        onClick={() => {
-                          const rect = RemoveUrlFeed(
-                            group.name,
-                            selected,
-                            Feed,
-                          );
-                          setSelected(rect.item1);
-                          setFeed(rect.item2);
-                        }}
-                      >
-                        <p>Delete</p>
-                        <svg
-                          xmlns="http://www.w3.org/2000/svg"
-                          width="24"
-                          height="24"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="#ffffff"
-                          strokeWidth="1.5"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        >
-                          <path d="M10 11v6" />
-                          <path d="M14 11v6" />
-                          <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
-                          <path d="M3 6h18" />
-                          <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
-                        </svg>
-                      </button>
-                    </div>
-                  )}
+                        </button>
+                      </div>
+                    )}
+                  </div>
                 </div>
               </div>
-            </div>
 
-            <div
-              className={`feeds-wrapper ${openCategories[groupIndex] ? "open" : ""}`}
-            >
-              <ul
-                className={`ul-feeds ${openCategories[groupIndex] ? "open" : ""}`}
-
+              <div
+                className={`feeds-wrapper ${openCategories[groupIndex] ? "open" : ""}`}
               >
-                {group.sections.map((category) => (
-                  <li
-                    key={category.name}
-                    className={`li-feed`}
-                    onClick={(e) => {
-                      handleOnclickGategroy(category.name, group.url).then(
-                        (item) => setFeed(item ?? []),
-                      );
-                      e.stopPropagation();
-                    }}
-                  >
-                    
-                                              <span
-                      className="feeds-dot"
-                      style={{ backgroundColor: getColorByName(category.name) }}
+                <ul
+                  className={`ul-feeds ${openCategories[groupIndex] ? "open" : ""}`}
+                >
+                  {group.sections.map((category) => (
+                    <li
+                      key={category.name}
+                      className={`li-feed`}
+                      onClick={(e) => {
+                        handleOnclickGategroy(category.name, group.url).then(
+                          (item) => setFeed(item ?? []),
+                        );
+                        e.stopPropagation();
+                      }}
                     >
-                      {category.name.charAt(0).toUpperCase()}
-                    </span>
+                      <span
+                        className="feeds-dot"
+                        style={{
+                          backgroundColor: getColorByName(category.name),
+                        }}
+                      >
+                        {category.name.charAt(0).toUpperCase()}
+                      </span>
 
-                    <p className={`feed-title`}>
-                      {category.name.length > 12
-                        ? category.name.substring(0, 12) + "..."
-                        : category.name}
-                    </p>
-                    {category.name.length > 12 && (
-                      <p className={`feed-title-rest`}>{category.name}</p>
-                    )}
-                      
+                      <p className={`feed-title`}>
+                        {category.name.length > 12
+                          ? category.name.substring(0, 12) + "..."
+                          : category.name}
+                      </p>
+                      {category.name.length > 12 && (
+                        <p className={`feed-title-rest`}>{category.name}</p>
+                      )}
+
                       {category.newNumber > 0 && (
                         <p className="new-items-count">{category.newNumber}</p>
                       )}
-                  </li>
-                ))}
-              </ul>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
-          </div>
-        ))}
-      </nav>
+          ))}
+        </nav>
       </div>
-
 
       <hr />
       <p className="feed-statue">{/*for feeds statue*/}</p>

@@ -1,14 +1,16 @@
 import type { FeedGroup, PatternType, feeds } from "../types/types";
 import { sorting } from "../lib/Sorting";
 import { Newest } from "../lib/Newest";
-
+import { Refresh } from "../lib/RefreshFeeds";
 type ToolbarProps = {
   setPattern: React.Dispatch<
     React.SetStateAction<PatternType>
   >;
   setFeed: React.Dispatch<React.SetStateAction<feeds[]>>;
+  setSelected: React.Dispatch<React.SetStateAction<FeedGroup[]>>;
   Pattern: PatternType;
   selected:FeedGroup[]
+  totalNew:number
 };
 
 export function Toolbar({
@@ -16,6 +18,8 @@ export function Toolbar({
   setFeed,
   Pattern,
   selected,
+  setSelected,
+  totalNew,
 }: ToolbarProps) {
   return (
     <section>
@@ -130,7 +134,10 @@ export function Toolbar({
             </svg>
             Newest
           </button>
-          <button type="button" onClick={() => {}} className="N-R-M">
+          <button type="button" onClick={() => {Refresh().then(({ feed, aside }) => {
+            setFeed(feed);
+            setSelected(aside);
+          });}} className="N-R-M">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               width="24"
@@ -155,7 +162,7 @@ export function Toolbar({
         </div>
       </div>
 
-      <div className="M-S1-div-2">
+{totalNew>0&&<div className="M-S1-div-2">
         <svg
           xmlns="http://www.w3.org/2000/svg"
           width="24"
@@ -170,8 +177,8 @@ export function Toolbar({
           <path d="M8 6L12 2L16 6" />
           <path d="M12 2V22" />
         </svg>
-        <p>{}new items since your last visit</p>
-      </div>
+        <p> <b className="total-New">{totalNew}</b> new items since your last visit</p>
+      </div>}
     </section>
   );
 }

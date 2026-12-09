@@ -44,31 +44,32 @@ const item2=FeedCards.filter((item)=>{return item.sourceName!==Sourcename})
 
 return {item1,item2}
 }
-export  const key2="feeds"
+export  const key2="LastVisit"
 
-export function setFeeds(Feeds:feeds[])
-{
-  const current=getUrlFeed()
-  const newItem={Feeds}
-  const update=[...current,newItem]
-  localStorage.setItem(key2,JSON.stringify(update))
+export function saveLastVisit()
+{ 
+    const current:number=Date.now()
+  localStorage.setItem(key2,JSON.stringify(current))
 }
 
-export function getFeeds()
+export function getLastVisit()
 {   
     try {
     const savedLinks=localStorage.getItem(key2)
+
     if(savedLinks!==null)
     {
-        const TOJSON:feeds[]=JSON.parse(savedLinks)
-        return TOJSON
+        const TOJSON:number=JSON.parse(savedLinks)
+        if(typeof TOJSON==="number"){
+            return TOJSON
+        }
+        return null
     }
-    else{
-        throw new Error
-    }
+        return null
+    
     } catch (error) {
         console.log(error)
-        return []
+        return null
     }
     
 }

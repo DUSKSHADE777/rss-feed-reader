@@ -2,16 +2,13 @@
 @import "../starter/tailwind.css";
 
 footer{
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 25%;
+  position: fixed;
+  bottom: 0;
+  left: 0;
     height: auto;
-    background-color: var(--color-bg-secondary);
     z-index: 3;
     transition:background-color 0.7s;
     font-size: var(--text-xs);
-    border-right: solid var(--color-border) 0.15rem;
 }
 footer a{
 color: var(--color-accent);

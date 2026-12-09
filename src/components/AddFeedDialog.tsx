@@ -2,8 +2,8 @@ import { useState } from "react";
 import { FetchAdditions } from "../lib/FetchAdditions";
 import type { feeds ,FeedGroup} from "../types/types";
 import { FormingRevers } from "../lib/FormingRevers";
-import {setUrlFeed}from"../lib/ٍSavedFeeds"
-import { getUrlFeed,setFeeds } from "../lib/ٍSavedFeeds";
+import { setUrlFeed}from"../lib/ٍSavedFeeds"
+import { getUrlFeed} from "../lib/ٍSavedFeeds";
 type UploadLinkProps = {
   onAdd: (url: string) => Promise<string>;
   setUploadIsOpen: React.Dispatch<React.SetStateAction<boolean>>;
@@ -70,7 +70,6 @@ if(check)
     setStatus("idle")
     setUploadIsOpen(false); 
     setFeed((prev)=>[...prev,...currentFeed])
-    setFeeds(currentFeed)//loaclstorage
     const AsideForming=FormingRevers(currentFeed,currentFeed[0].sourceName,ok,false,0)
     setUrlFeed(AsideForming.url,AsideForming.name,AsideForming.pinned,AsideForming.newNumber)//localstorage
     setSelected((prev)=>[...prev,AsideForming])//sidebar
