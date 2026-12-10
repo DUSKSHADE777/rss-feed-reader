@@ -87,7 +87,9 @@ export function FeedCard({
             >
               {item.sourceName}
             </p>
+                
           )}
+          {item.Modernity==="New"&&<p className="New-FeedCard">{item.Modernity==="New"?"New":""}</p>}
         </div>
       ))}
     </div>

@@ -16,7 +16,7 @@ import { Footer } from "./components/Footer";
 import { FeedCard } from "./components/FeedCard";
 import { Toolbar } from "./components/Toolbar";
 import { UploadLink } from "./components/AddFeedDialog";
-import { IsNew } from "./lib/IsNew";
+import { IsNew, RecountingNew } from "./lib/IsNew";
 function App() {
   //Upload
   const [UploadIsOpen, setUploadIsOpen] = useState<boolean>(false);
@@ -35,24 +35,25 @@ function App() {
     if (!hasLoaded.current) {
       hasLoaded.current = true;
 Refresh().then(({ feed, aside }) => {
-const result=IsNew(feed, aside, lastVisit)
+const result=IsNew(feed,lastVisit)
+const newnumbers=RecountingNew(aside)
   setFeed(result.Feed);
-  setSelected(result.Group);
-  setTotalNew(result.totalNew);
+  setSelected(newnumbers.Group);
+  setTotalNew(newnumbers.totalNew);
 });
-
-saveLastVisit()
+localStorage.setItem("LastVisit", String(Date.now() - 3*24*60*60*1000))
+/*saveLastVisit()*/
 
 }
     },[]);
-  
+ 
+
 
   return (
     <>
       <Aside
         setFeed={setFeed}
         setItems={setItems}
-        Pattern={Pattern}
         Items={Items}
         Feed={Feed}
         selected={selected}
@@ -70,12 +71,15 @@ saveLastVisit()
 
       <main>
         <Toolbar
+        lastVisit={lastVisit}
         setSelected={setSelected}
-          setPattern={setPattern}
-          setFeed={setFeed}
-          Pattern={Pattern}
-          selected={selected}
-          totalNew={totalNew}
+        setFeed={setFeed}
+        setPattern={setPattern}
+        Pattern={Pattern}
+        selected={selected}
+        totalNew={totalNew}
+        setTotalNew={setTotalNew}
+        Feed={Feed}
         ></Toolbar>
 
         <FeedCard

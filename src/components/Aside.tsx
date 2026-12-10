@@ -1,18 +1,13 @@
 import { useState, useEffect } from "react";
 import { getColorByName } from "../lib/getColorByName";
 import type { Items, PatternType, feeds, FeedGroup } from "../types/types";
-import { AllItem } from "../lib/FetchAllItems";
-import {
-  handleOnclickGategroy,
-  handleOnclickGroup,
-} from "../lib/HandleOnclick_Aside";
-import { RemoveUrlFeed} from "../lib/ٍSavedFeeds";
+import { RemoveUrlFeed } from "../lib/ٍSavedFeeds";
 import { Pin } from "../lib/Pin";
 import { RenameComponent } from "./Rename";
+import { sorting } from "../lib/Sorting";
 type AsideProps = {
   setFeed: React.Dispatch<React.SetStateAction<feeds[]>>;
   setItems: React.Dispatch<React.SetStateAction<Items>>;
-  Pattern: PatternType;
   Items: Items;
   Feed: feeds[];
   selected: FeedGroup[];
@@ -23,7 +18,6 @@ export function Aside({
   setFeed,
   Feed,
   setItems,
-  Pattern,
   Items,
   selected,
   setSelected,
@@ -61,7 +55,11 @@ export function Aside({
         type="button"
         onClick={() => {
           setItems("All");
-          AllItem(Pattern, selected).then(setFeed);
+          setFeed(
+            sorting(
+              selected.flatMap((g) => g.sections.flatMap((s) => s.feeds)),
+            ),
+          );
           setSelectedGroupUrl("");
           setOpenCategories((prev) => prev.map(() => false));
         }}
@@ -123,9 +121,7 @@ export function Aside({
               key={group.name}
               className={`category-group ${selectedGroupUrl === group.url ? "Selected" : ""}`}
               onClick={(e) => {
-                handleOnclickGroup(group.url).then((item) =>
-                  setFeed(item ?? []),
-                );
+                setFeed(sorting(group.sections.flatMap((s) => s.feeds)));
                 e.stopPropagation();
                 setSelectedGroupUrl(group.url);
                 setItems("Other");
@@ -349,12 +345,11 @@ export function Aside({
                   {group.sections.map((category) => (
                     <li
                       key={category.name}
-                      className={`li-feed`}
+                      className={`li-feed ${selectedGroupUrl === category.name ? "Selected" : ""}`}
                       onClick={(e) => {
-                        handleOnclickGategroy(category.name, group.url).then(
-                          (item) => setFeed(item ?? []),
-                        );
+                        setFeed(sorting([...category.feeds]));
                         e.stopPropagation();
+                        setSelectedGroupUrl(category.name);
                       }}
                     >
                       <span

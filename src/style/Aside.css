@@ -1,405 +1,420 @@
 @import "../starter/tailwind.css";
+
 aside {
-    background-color: var(--color-bg-secondary);
-    min-height: 100vh;
-    width: 25%;
-    position: absolute;
-    left: 0;
-    top: 0;
-    padding-block-start: 10%;
-    border-right: solid var(--color-border) 0.15rem;
-    display: flex;
-    align-items: center;
-    flex-direction: column;
-    text-align: left;
-    z-index: 2;
-    max-height: 90%;
-    transition: background-color 0.7s;
+  background-color: var(--color-bg-secondary);
+  min-height: 100vh;
+  width: 25%;
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding-block-start: 10%;
+  border-right: solid var(--color-border) 0.15rem;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  text-align: left;
+  z-index: 2;
+  max-height: 90%;
+  transition: background-color 0.7s;
 }
 
 aside svg {
-    stroke: var(--color-text-primary);
-   
+  stroke: var(--color-text-primary);
 }
 
 aside nav {
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-2);
-    margin-block-end: 11rem;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-block-end: 1rem;
 }
-.aside-scroll{
-    overflow-x: hidden;
-    overflow-y: auto;
-    width: 95%;
-    max-height: 50vh;
+
+.aside-scroll {
+  overflow-x: hidden;
+  overflow-y: auto;
+  width: 95%;
+  max-height: 50vh;
 }
+
 .aside-scroll::-webkit-scrollbar {
-    width: var(--space-2);
+  width: var(--space-2);
 }
+
 .aside-scroll::-webkit-scrollbar-track {
-    background: transparent;
-    margin-block: var(--space-3);
+  background: transparent;
+  margin-block: var(--space-3);
 }
 
 .aside-scroll::-webkit-scrollbar-thumb {
-    background-color: var(--color-accent-subtle);
-    border-radius: var(--space-4);
+  background-color: var(--color-accent-subtle);
+  border-radius: var(--space-4);
 }
 
 .aside-scroll::-webkit-scrollbar-thumb:hover {
-    background-color: var(--color-accent-hover);
+  background-color: var(--color-accent-hover);
 }
 
 aside hr {
-    border: solid 0.05rem var(--color-border);
-    width: 90%;
+  border: solid 0.05rem var(--color-border);
+  width: 90%;
 }
 
 .aside-btn {
-    width: 90%;
-    text-align: left;
-    display: flex;
-    align-items: center;
-    color: var(--color-text-tertiary);
-    border-radius: var(--space-2);
-    padding: var(--space-2) var(--space-4);
-    margin-block: var(--space-1);
-    gap: var(--space-2);
+  width: 90%;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  color: var(--color-text-tertiary);
+  border-radius: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  margin-block: var(--space-1);
+  gap: var(--space-2);
+  transition: 0.15s;
 }
 
 .aside-btn:hover {
-    color: var(--color-accent-hover);
-    background-color: var(--color-accent-subtle);
+  color: var(--color-accent-hover);
+  background-color: var(--color-accent-subtle);
 }
 
 .aside-btn.Selected {
-    background-color: var(--color-accent-subtle);
-    color: var(--color-accent);
-    border: solid var(--color-accent) 0.1rem;
-         box-shadow: 0 0 var(--space-2) var(--color-accent);
+  background-color: var(--color-accent-subtle);
+  color: var(--color-accent);
+  border: solid var(--color-accent) 0.1rem;
+  box-shadow: 0 0 var(--space-2) var(--color-accent);
 }
 
 .All-saved {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
 }
 
-
-
 .CATEGORIES {
-    color: var(--color-text-tertiary);
+  color: var(--color-text-tertiary);
 }
 
 aside nav {
-    width: 100%;
+  width: 100%;
 }
 
 .category-group {
-    width: 100%;
-    gap: var(--space-1);
-    border-radius: var(--space-3);
+  width: 100%;
+  gap: var(--space-1);
+  border-radius: var(--space-3);
+  transition: 0.15s;
 }
+
 .category-group.Selected {
-    background-color: var(--color-accent-subtle);
-    color: var(--color-accent);
-    border: solid var(--color-accent) 0.1rem;
-     box-shadow: 0 0 var(--space-1) var(--color-accent);
+  background-color: var(--color-accent-subtle);
+  color: var(--color-accent);
+  border: solid var(--color-accent) 0.1rem;
+  box-shadow: 0 0 var(--space-1) var(--color-accent);
 }
+
 .category-title-div {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: var(--space-2) var(--space-4);
-    border-radius: var(--space-2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--space-2);
 }
 
 .category-title-div:hover {
-    color: var(--color-accent-hover);
-    background-color: var(--color-accent-subtle);
+  color: var(--color-accent-hover);
+  background-color: var(--color-accent-subtle);
 }
 
 .flip {
-    transition: 0.4s ease-in-out;
-    transform: rotate(180deg);
+  transition: 0.4s ease-in-out;
+  transform: rotate(180deg);
 }
 
 .category-title {
-    display: flex;
-    align-items: center;
-    gap: var(--space-2);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
 }
 
 .category-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    display: inline-block;
-    flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
 }
 
 .feeds-wrapper {
-    display: grid;
-    grid-template-rows: 0fr;
-    transition: grid-template-rows 0.5s ease-out;
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.5s ease-out;
 }
 
 .feeds-wrapper.open {
-    grid-template-rows: 1fr;
+  grid-template-rows: 1fr;
 }
 
 .feeds-wrapper.open .li-feed {
-    opacity: 1;
-    transform: translateY(0);
-    transition-delay: calc(var(--item-index) * 100ms);
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: calc(var(--item-index) * 100ms);
 }
 
 .ul-feeds {
-    overflow-y: hidden;
-    display: flex;
-    justify-content: center;
-    flex-direction: column;
-    padding-inline-start: 20%;
-    gap: var(--space-1);
+  overflow-y: hidden;
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  padding-inline-start: 20%;
+  gap: var(--space-1);
 }
 
 .ul-feeds.open {
-    padding-block: 5%;
+  padding-block: 5%;
 }
 
 .li-feed {
-    background-color: var(--color-bg-tertiary);
-    border-radius: var(--space-2);
-    padding: var(--space-1) var(--space-2);
-    opacity: 0;
-    display: flex;
-    gap: var(--space-3);
-    transform: translateY(-10px);
-    transition: opacity 0.25s ease, transform 0.25s ease;
-    transition-delay: 0s;
-    position: relative;
-    margin-inline-end: var(--space-2);
+  background-color: var(--color-bg-tertiary);
+  border-radius: var(--space-2);
+  padding: var(--space-1) var(--space-2);
+  opacity: 0;
+  display: flex;
+  gap: var(--space-3);
+  transform: translateY(-10px);
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease;
+  transition-delay: 0s;
+  position: relative;
+  margin-inline-end: var(--space-2);
+  transition: 0.15s;
 }
-.new-items-count{
-    position: absolute;
-    color: var(--color-accent);
-    font-size: small;
-    right: var(--space-4);   
-}
-.li-feed:hover {
-    color: var(--color-accent-hover);
-    background-color: var(--color-accent-subtle);
-    border: solid var(--color-accent) 0.1rem;
-         box-shadow: 0 0 var(--space-1) var(--color-accent);
 
+.li-feed.Selected {
+  background-color: var(--color-accent-subtle);
+  color: var(--color-accent);
+  border: solid var(--color-accent) 0.1rem;
+  box-shadow: 0 0 var(--space-1) var(--color-accent);
+}
+
+.new-items-count {
+  position: absolute;
+  color: var(--color-accent);
+  font-size: small;
+  right: var(--space-4);
+}
+
+.li-feed:hover {
+  color: var(--color-accent-hover);
+  background-color: var(--color-accent-subtle);
+  border: solid var(--color-accent) 0.1rem;
+  box-shadow: 0 0 var(--space-1) var(--color-accent);
 }
 
 .feeds-dot {
-    padding: var(--space-1) var(--space-2);
-    border-radius: var(--space-1);
-    transform: scale(0.7);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--space-1);
+  transform: scale(0.7);
 }
 
 .feed-title {
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .feed-title-rest {
-    position: absolute;
-    opacity: 0;
-    bottom: 50%;
-    transition: 0.35s ease-in-out;
-    background-color: var(--color-accent-subtle);
-    color: var(--color-accent-hover);
-    border-radius: var(--space-2);
-    padding: var(--space-1);
-    border: solid var(--color-accent) 0.1rem;
-    z-index: 5;
+  position: absolute;
+  opacity: 0;
+  bottom: 50%;
+  transition: 0.35s ease-in-out;
+  background-color: var(--color-accent-subtle);
+  color: var(--color-accent-hover);
+  border-radius: var(--space-2);
+  padding: var(--space-1);
+  border: solid var(--color-accent) 0.1rem;
+  z-index: 5;
 }
 
 .li-feed:hover .feed-title-rest {
-    opacity: 1;
+  opacity: 1;
 }
 
-
-
-
-
 .more-options-div {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-1);
-    position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1);
+  position: relative;
 }
 
 .drop-menu-onclick {
-    padding: 0;
-    width: var(--space-6);
-    height: auto;
-    border-radius: var(--space-2);
+  padding: 0;
+  width: var(--space-6);
+  height: auto;
+  border-radius: var(--space-2);
 }
 
 .more-Option-onclick {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0;
-    width: var(--space-8);
-    height: auto;
-    border-radius: var(--space-2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  width: var(--space-8);
+  height: auto;
+  border-radius: var(--space-2);
 }
-.more-Option-onclick:disabled { opacity: 0.4; cursor: pointer; }
+
+.more-Option-onclick:disabled {
+  opacity: 0.4;
+  cursor: pointer;
+}
 
 .drop-menu-onclick:hover,
 .more-Option-onclick:hover {
-    background-color: var(--color-bg-tertiary);
-    stroke: var(--color-accent-hover);
-    color: var(--color-accent-hover);
-    background-color: var(--color-accent-subtle);
-    border: solid var(--color-accent) 0.1rem;
-       box-shadow: 0 0 var(--space-1) var(--color-accent);
-
+  background-color: var(--color-bg-tertiary);
+  stroke: var(--color-accent-hover);
+  color: var(--color-accent-hover);
+  background-color: var(--color-accent-subtle);
+  border: solid var(--color-accent) 0.1rem;
+  box-shadow: 0 0 var(--space-1) var(--color-accent);
 }
 
 .options-list {
-    width: 9rem; 
-    min-height:10 ;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-    position: fixed;
-    margin-top: 13rem;
-    margin-left: -5rem;
-    z-index: 5;
-    border-radius: var(--space-2);
-    padding: var(--space-2);
-    border: solid var(--color-accent) 0.1rem;
-     box-shadow: 0 0 var(--space-1) var(--color-accent);
+  width: 9rem;
+  min-height: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  position: fixed;
+  margin-top: 13rem;
+  margin-left: -5rem;
+  z-index: 5;
+  border-radius: var(--space-2);
+  padding: var(--space-2);
+  border: solid var(--color-accent) 0.1rem;
+  box-shadow: 0 0 var(--space-1) var(--color-accent);
 
-    background-color: var(--color-bg-tertiary);
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-    transition: 0.4s;
-    transform: scale(0.75);
+  background-color: var(--color-bg-tertiary);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: 0.4s;
+  transform: scale(0.75);
 }
 
 .options-list.Open {
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-    transform: scale(1);
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: scale(1);
 }
-
-
 
 .options-list-btn,
 .options-list-Delete {
-    padding: var(--space-2) var(--space-4);
-    font-size: large;
-    width: 100%;
-    border-radius: var(--space-2);
-    text-align: left;
-    display: flex;
-    align-self: center;
-    justify-content: space-between;
-    gap: var(--space-4);
-    color: var(--color-text-primary);
-    margin-block: var(--space-1);
+  padding: var(--space-2) var(--space-4);
+  font-size: large;
+  width: 100%;
+  border-radius: var(--space-2);
+  text-align: left;
+  display: flex;
+  align-self: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  color: var(--color-text-primary);
+  margin-block: var(--space-1);
 }
 
 .options-list-btn svg,
 .options-list-Delete svg {
-    width: var(--space-4);
+  width: var(--space-4);
 }
 
 .options-list-Delete {
-    color: var(--color-error);
+  color: var(--color-error);
 }
 
 .options-list-Delete:hover {
-    background-Color: color-mix(in srgb, var(--color-error) 10%, transparent);
-    text-shadow: 0 0 var(--space-1) var(--color-error);
+  background-color: color-mix(in srgb, var(--color-error) 10%, transparent);
+  text-shadow: 0 0 var(--space-1) var(--color-error);
 }
 
 .options-list-btn:hover {
-    background-color: var(--color-border);
-    color: var(--color-accent-hover);
-    text-shadow: 0 0 var(--space-1) var(--color-accent);
+  background-color: var(--color-border);
+  color: var(--color-accent-hover);
+  text-shadow: 0 0 var(--space-1) var(--color-accent);
 }
 
-
 .Rename-div {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    width: 100%;
-    transform: scale(0.75);
-    transition: opacity 0.4s ease, transform 0.4s ease, visibility 0.4s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  transform: scale(0.75);
+  transition:
+    opacity 0.4s ease,
+    transform 0.4s ease,
+    visibility 0.4s;
 }
 
 .Rename-div.Open {
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-    transform: scale(1);
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: scale(1);
 }
+
 @starting-style {
-    .Rename-div {
-        opacity: 0;
-        transform: scale(0.85);
-    }
+  .Rename-div {
+    opacity: 0;
+    transform: scale(0.85);
+  }
 }
-
-
 
 .Rename-div input {
-    padding: var(--space-2) var(--space-3);
-    border-radius: var(--space-4);
-    color: var(--color-text-primary);
-    width: 100%;
-    outline: none;
-    border: solid 0.15rem var(--color-accent);
-     box-shadow: 0 0 var(--space-1) var(--color-accent);
-
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--space-4);
+  color: var(--color-text-primary);
+  width: 100%;
+  outline: none;
+  border: solid 0.15rem var(--color-accent);
+  box-shadow: 0 0 var(--space-1) var(--color-accent);
 }
 
 .Rename-div-btns {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    width: 100%;
-    margin-block: var(--space-2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-block: var(--space-2);
 }
-.Rename-div-btns button{
-    padding: var(--space-1) var(--space-2);
-    text-align: center;
-    border-radius: var(--space-1);
-    background-color: var(--color-bg-tertiary);
-    color: var(--color-text-tertiary);
-    transition:background-color 0.5s;
-    margin-block-start:var(--space-6) ;
-}
-.Rename-div-btns button:hover{
-    background-color: var(--color-bg-secondary);
-    border-color: var(--color-border-subtle);
-    color: var(--color-text-primary);
-     box-shadow: 0 0 var(--space-1) var(--color-accent);
 
+.Rename-div-btns button {
+  padding: var(--space-1) var(--space-2);
+  text-align: center;
+  border-radius: var(--space-1);
+  background-color: var(--color-bg-tertiary);
+  color: var(--color-text-tertiary);
+  transition: background-color 0.5s;
+  margin-block-start: var(--space-6);
+}
 
+.Rename-div-btns button:hover {
+  background-color: var(--color-bg-secondary);
+  border-color: var(--color-border-subtle);
+  color: var(--color-text-primary);
+  box-shadow: 0 0 var(--space-1) var(--color-accent);
 }
-.RenameStatues{
-    color: var(--color-error);
-    text-shadow: 0 0 var(--space-1) var(--color-error);
-    white-space: wrap;
+
+.RenameStatues {
+  color: var(--color-error);
+  text-shadow: 0 0 var(--space-1) var(--color-error);
+  white-space: wrap;
 }
-.pin-svg{
-    transform: rotate(45deg);
+
+.pin-svg {
+  transform: rotate(45deg);
 }

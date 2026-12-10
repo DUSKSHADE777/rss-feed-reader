@@ -1,11 +1,8 @@
-import { AllItem } from "./FetchAllItems";
 import { sorting } from "./Sorting";
-import type {PatternType,FeedGroup} from "../types/types"
-export async function Newest(orderby:PatternType,currentFeeds:FeedGroup[]) {
+import type {PatternType,feeds} from "../types/types"
+export  function Newest(orderby:PatternType,Feed:feeds[]) {
 
-  const items =await AllItem(orderby,currentFeeds)
-
-  const recentItems = items.filter((item) => {
+  const recentItems = Feed.filter((item) => {
     const itemTime = new Date(item.date).getTime();
     return Date.now() - itemTime <= 24 * 60 * 60 * 1000;
   });

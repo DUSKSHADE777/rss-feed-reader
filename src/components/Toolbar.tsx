@@ -2,15 +2,18 @@ import type { FeedGroup, PatternType, feeds } from "../types/types";
 import { sorting } from "../lib/Sorting";
 import { Newest } from "../lib/Newest";
 import { Refresh } from "../lib/RefreshFeeds";
+import { MarkAllRead } from "../lib/MarkAllRead";
+import { IsNew, RecountingNew } from "../lib/IsNew";
 type ToolbarProps = {
-  setPattern: React.Dispatch<
-    React.SetStateAction<PatternType>
-  >;
+  setPattern: React.Dispatch<React.SetStateAction<PatternType>>;
   setFeed: React.Dispatch<React.SetStateAction<feeds[]>>;
   setSelected: React.Dispatch<React.SetStateAction<FeedGroup[]>>;
   Pattern: PatternType;
-  selected:FeedGroup[]
-  totalNew:number
+  selected: FeedGroup[];
+  totalNew: number;
+  setTotalNew: React.Dispatch<React.SetStateAction<number>>;
+  Feed: feeds[];
+  lastVisit:number | null
 };
 
 export function Toolbar({
@@ -20,6 +23,9 @@ export function Toolbar({
   selected,
   setSelected,
   totalNew,
+  setTotalNew,
+  Feed,
+  lastVisit
 }: ToolbarProps) {
   return (
     <section>
@@ -33,8 +39,8 @@ export function Toolbar({
             <button
               type="button"
               onClick={() => {
+                setFeed((prev) => [...sorting(prev, "Normal")]);
                 setPattern("Normal");
-                setFeed((prev) => [...sorting(prev, Pattern)]);
               }}
               className={`pattern-displaying ${Pattern === "Normal" ? "Selected" : ""}`}
             >
@@ -58,8 +64,8 @@ export function Toolbar({
             <button
               type="button"
               onClick={() => {
+                setFeed((prev) => [...sorting(prev, "Reversed")]);
                 setPattern("Reversed");
-                setFeed((prev) => [...sorting(prev, Pattern)]);
               }}
               className={`pattern-displaying ${Pattern === "Reversed" ? "Selected" : ""}`}
             >
@@ -69,9 +75,7 @@ export function Toolbar({
                 height="24"
                 viewBox="0 0 24 24"
                 fill="none"
-                stroke={
-                  Pattern === "Reversed" ? "#58a6ff" : "#8b949e"
-                }
+                stroke={Pattern === "Reversed" ? "#58a6ff" : "#8b949e"}
                 strokeWidth="1.5"
                 strokeLinecap="round"
                 strokeLinejoin="round"
@@ -111,7 +115,8 @@ export function Toolbar({
           <button
             type="button"
             onClick={() => {
-              Newest(Pattern,selected).then(setFeed);
+              const rect = Newest(Pattern, Feed);
+              setFeed(rect);
             }}
             className="N-R-M"
           >
@@ -134,10 +139,19 @@ export function Toolbar({
             </svg>
             Newest
           </button>
-          <button type="button" onClick={() => {Refresh().then(({ feed, aside }) => {
-            setFeed(feed);
-            setSelected(aside);
-          });}} className="N-R-M">
+          <button
+            type="button"
+            onClick={() => {
+              Refresh().then(({ feed, aside }) => {
+                const result=IsNew(feed,lastVisit)
+                const newnumbers=RecountingNew(aside)
+                  setFeed(result.Feed);
+                  setSelected(newnumbers.Group);
+                  setTotalNew(newnumbers.totalNew);
+              });
+            }}
+            className="N-R-M"
+          >
             <svg
               xmlns="http://www.w3.org/2000/svg"
               width="24"
@@ -156,29 +170,44 @@ export function Toolbar({
             </svg>
             Refresh
           </button>
-          <button type="button" onClick={() => {}} className="N-R-M">
+          <button
+            type="button"
+            onClick={() => {
+              const rect = MarkAllRead(Feed, selected);
+              setTotalNew(rect.result.totalNew);
+              setSelected(rect.result.Group);
+              setFeed(rect.FeedMark);
+            }}
+            className="N-R-M"
+          >
             Mark all read
           </button>
         </div>
       </div>
 
-{totalNew>0&&<div className="M-S1-div-2">
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="24"
-          height="24"
-          viewBox="0 0 24 24"
-          fill="none"
-          strokeWidth="1.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          className="lucide lucide-move-up preview-icon"
-        >
-          <path d="M8 6L12 2L16 6" />
-          <path d="M12 2V22" />
-        </svg>
-        <p> <b className="total-New">{totalNew}</b> new items since your last visit</p>
-      </div>}
+      {totalNew > 0 && (
+        <div className="M-S1-div-2">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="lucide lucide-move-up preview-icon"
+          >
+            <path d="M8 6L12 2L16 6" />
+            <path d="M12 2V22" />
+          </svg>
+          <p>
+            {" "}
+            <b className="total-New">{totalNew}</b> new items since your last
+            visit
+          </p>
+        </div>
+      )}
     </section>
   );
 }

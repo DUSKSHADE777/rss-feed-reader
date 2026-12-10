@@ -7,7 +7,7 @@ main{
     flex-direction: column;
     overflow-x: hidden;
     width: 75%;
-    height: auto;
+    min-height: 0;         /* بدونها الـ scroll الداخلي ما بيشتغل */
     margin-inline-start: auto;
     transition:background-color 0.7s;
 }
@@ -38,6 +38,7 @@ main{
     background-color: var(--color-bg-tertiary);
     color: var(--color-text-tertiary);
     border: solid var(--color-border) 0.15rem;
+        transition: 0.15s;
 }
 .pattern-displaying.Selected{
     background-color: var(--color-accent-subtle);
@@ -55,6 +56,7 @@ main{
     background-color: var(--color-bg-tertiary);
     border: solid var(--color-border) 0.15rem;  
     stroke: var(--color-text-primary);
+    transition: 0.2s;
 }
 .N-R-M:hover{
 stroke: var(--color-accent-hover); 
@@ -80,12 +82,11 @@ filter: drop-shadow(0 0 var(--space-1) var(--color-accent));
 }
 .margin-control{
     overflow-x: hidden;
-        height: 73vh;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
 }
-.margin-control.extended{
-    overflow-x: hidden;
-    height: 80vh;
-}
+
 .feeds-display{
     display: grid;
     grid-template-columns:repeat(1, minmax(0, 1fr));
@@ -112,7 +113,7 @@ filter: drop-shadow(0 0 var(--space-1) var(--color-accent));
   background-color: var(--color-accent-hover);
 }
 .normal_Design{
-    
+    position: relative;
     flex-wrap: wrap;
     border-bottom:solid var(--color-border) 0.15rem ;
     border-right:solid var(--color-border) 0.15rem ;
@@ -123,9 +124,7 @@ filter: drop-shadow(0 0 var(--space-1) var(--color-accent));
     width: 98%;
 }
 
-.normal_Design p{
-    color: var(--color-text-tertiary);
-}
+
 .normal_Design p span{
     color: var(--color-text-primary);
     white-space: normal;
@@ -199,4 +198,13 @@ filter: drop-shadow(0 0 var(--space-1) var(--color-accent));
     font-size: larger;
     font-weight: bold;
     text-shadow: 0 0 var(--space-3) var(--color-accent);
+}
+.New-FeedCard{
+    color: var(--color-accent-hover);
+    text-shadow: 0 0 var(--space-2) var(--color-accent-hover);
+    font-size: larger;
+
+    position: absolute;
+    right: var(--space-2);
+    bottom: var(--space-2);
 }

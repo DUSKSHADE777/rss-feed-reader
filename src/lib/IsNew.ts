@@ -1,10 +1,6 @@
 import type { FeedGroup, feeds } from "../types/types";
-export function IsNew(Feed:feeds[],Group:FeedGroup[],lastvisite:number|null )
-: {
-    Feed: feeds[];
-    Group: FeedGroup[];
-    totalNew: number;
-}
+export function IsNew(Feed:feeds[],lastvisite:number|null )
+
 {
     const lastVisit=lastvisite
 Feed.forEach((item)=>{
@@ -21,6 +17,10 @@ if(lastVisit!==null)
     }
 }})
 
+return {Feed}
+}
+export function RecountingNew(Group:FeedGroup[])
+{
 let totalNew=0
 Group.forEach((element )=> {
 let newInGroup=0
@@ -38,7 +38,5 @@ element.sections.forEach((section)=>{
 element.newNumber=newInGroup
 totalNew+=newInGroup
 })
-
-
-return {Feed,Group,totalNew}
+return {Group,totalNew}
 }
