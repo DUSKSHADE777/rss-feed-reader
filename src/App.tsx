@@ -38,17 +38,14 @@ Refresh().then(({ feed, aside }) => {
 const result=IsNew(feed,lastVisit)
 const newnumbers=RecountingNew(aside)
   setFeed(result.Feed);
-  setSelected(newnumbers.Group);
   setTotalNew(newnumbers.totalNew);
+  setSelected(newnumbers.Group);
 });
-localStorage.setItem("LastVisit", String(Date.now() - 3*24*60*60*1000))
-/*saveLastVisit()*/
+/*localStorage.setItem("LastVisit", String(Date.now() - 3*24*60*60*1000))*/
+saveLastVisit()
 
 }
     },[]);
- 
-
-
   return (
     <>
       <Aside
@@ -83,9 +80,11 @@ localStorage.setItem("LastVisit", String(Date.now() - 3*24*60*60*1000))
         ></Toolbar>
 
         <FeedCard
+        Items={Items}
           Pattern={Pattern}
           UserInput={UserInput}
           Feed={Feed}
+          setFeed={setFeed}
           totalNew={totalNew}
         ></FeedCard>
       </main>

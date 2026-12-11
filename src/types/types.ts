@@ -16,6 +16,7 @@ export interface feeds {
   imageSrc: string;
   imageAlt: string;
   Modernity:modernity;
+  saved:boolean;
 }
 
 export interface Category {

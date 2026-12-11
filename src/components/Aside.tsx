@@ -5,6 +5,7 @@ import { RemoveUrlFeed } from "../lib/ٍSavedFeeds";
 import { Pin } from "../lib/Pin";
 import { RenameComponent } from "./Rename";
 import { sorting } from "../lib/Sorting";
+import { getSavedFeed } from "../lib/ٍSavedFeeds";
 type AsideProps = {
   setFeed: React.Dispatch<React.SetStateAction<feeds[]>>;
   setItems: React.Dispatch<React.SetStateAction<Items>>;
@@ -87,6 +88,10 @@ export function Aside({
       <button
         type="button"
         onClick={() => {
+          const current=getSavedFeed()
+          console.log("same objects?", Feed.includes(current[0]))
+          console.log("displayed:", current.length)
+          setFeed(sorting(current))
           setItems("Saved");
           setSelectedGroupUrl("");
           setOpenCategories((prev) => prev.map(() => false));
@@ -109,7 +114,6 @@ export function Aside({
         </svg>{" "}
         <span className="All-saved">
           <p>Saved</p>
-          <p>{}</p>
         </span>
       </button>
       <hr />

@@ -5,6 +5,12 @@ export function Forming(
   sourceName?: string,
   Categoryname?: string,
 ) {
+
+
+
+
+
+
   const article = Array.from(array).map((item) => {
     const rawDescription =
       item.querySelector("description, summary")?.textContent || "";
@@ -24,8 +30,7 @@ export function Forming(
     const categories = Array.from(item.querySelectorAll("category"))
       .map((cat) => cat.textContent?.trim() || "")
       .filter(Boolean);
-    const category = categories[0] ?? "Others"; //fix: pick first non-empty category
-
+   const category = categories[0] ?? "Others"; //fix: pick first non-empty category
    const Modernity:modernity="Old"
 
 
@@ -42,6 +47,7 @@ export function Forming(
       imageAlt: imageAlt,
       Categoryname: Categoryname || category || "others...",
       Modernity: Modernity,
+      saved:false
     };
   });
   return article;
