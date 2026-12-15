@@ -29,7 +29,6 @@ export function FormingRevers(array:feeds[],SourceName:string,url:string,pinned:
             }
         }
     }
-   console.log(Addition)
    return {
   name: SourceName || "",
   url:url,

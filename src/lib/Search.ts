@@ -14,7 +14,6 @@ import type { feeds } from "../types/types";
     } else if (!UserInput.length) {
       return array;
     } else {
-      console.log("no results found");
       return displayedFeeds;
     }
   }

@@ -5,10 +5,11 @@ import "./style/Header.css";
 import "./style/Main.css";
 import "./style/Footer.css";
 import "./style/AddFeedDialog.css";
+import "./style/SignInUp.css"
 import type { FeedGroup, Items, PatternType, feeds, selectedCategory } from "./types/types";
 import { ValidateFeed } from "./lib/ValidateFeed";
 import { Refresh } from "./lib/RefreshFeeds";
-import{getLastVisit, saveLastVisit}from"./lib/ٍSavedFeeds"
+import{getLastVisit, saveLastVisit,hasAuthPromptSeen,markAuthPromptSeen}from"./lib/ٍSavedFeeds"
 /*import { AllItem } from "./lib/FetchAllItems";*/
 import { Aside } from "./components/Aside";
 import { Header } from "./components/Header";
@@ -17,6 +18,7 @@ import { FeedCard } from "./components/FeedCard";
 import { Toolbar } from "./components/Toolbar";
 import { UploadLink } from "./components/AddFeedDialog";
 import { IsNew, RecountingNew } from "./lib/IsNew";
+import { SignInUp } from "./components/SignInUp";
 function App() {
   //Upload
   const [UploadIsOpen, setUploadIsOpen] = useState<boolean>(false);
@@ -29,6 +31,7 @@ function App() {
   const [Feed, setFeed] = useState<feeds[]>([]);
   const [lastVisit] = useState(() => getLastVisit())
   const [totalNew, setTotalNew] = useState<number>(0);
+  const[ShowAuth,setShowAuth]=useState<boolean>(()=>!hasAuthPromptSeen())
   const hasLoaded = useRef(false);
 
   useEffect(() => {
@@ -43,11 +46,16 @@ const newnumbers=RecountingNew(aside)
 });
 /*localStorage.setItem("LastVisit", String(Date.now() - 3*24*60*60*1000))*/
 saveLastVisit()
-
+localStorage.removeItem("authPromptSeen")
 }
     },[]);
   return (
     <>
+    {ShowAuth&&<SignInUp
+        onClose={() => {
+      markAuthPromptSeen()
+      setShowAuth(false)}}>
+      </SignInUp>}
       <Aside
         setFeed={setFeed}
         setItems={setItems}
@@ -98,7 +106,7 @@ saveLastVisit()
           setFeed={setFeed}
           setSelected={setSelected}
         />
-      
+
     </>
   );
 }

@@ -1,0 +1,217 @@
+@import "../starter/tailwind.css";
+
+.Signing-dialog {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 4;
+    transition: 0.3s ease-in-out;
+    opacity: 1;
+    background-color: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.Signing-dialog::backdrop {
+    backdrop-filter: blur(var(--space-2));
+}
+
+.Signing-dialog:focus,
+.Signing-dialog:focus-visible { outline: none; }
+.form-content {
+    width: 30%;
+    height: 80%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    background-color: var(--color-bg-primary);
+    border: solid var(--space-1) var(--color-accent);
+    border-radius: var(--space-4);
+    box-shadow: 0 0 var(--space-4) var(--color-accent-hover);
+    color: var(--color-text-primary);
+    padding: var(--space-2);
+    margin: 0;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+.Sign-in {
+    width: 80%;
+    height: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    margin-block-end: auto;
+}
+
+.Sign-in h1 {
+    font-size: xx-large;
+}
+
+.Sign-in input {
+    width: 100%;
+    padding: var(--space-2) var(--space-3);
+    text-align: center;
+    color: var(--color-text-primary);
+    border-radius: var(--space-2);
+    border: solid 0.15rem var(--color-accent);
+    box-shadow: 0 0 var(--space-3) var(--color-accent);
+    color: var(--color-text-primary);
+    text-align: left;
+    transition: 0.3s;
+}
+
+.Sign-in input:hover {
+    background-color: var(--color-bg-secondary);
+    border-color: var(--color-border-subtle);
+    color: var(--color-accent-hover);
+}
+
+input:focus,
+input:not(:placeholder-shown) {
+    outline: none;
+}
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--color-text-primary);
+  caret-color: var(--color-bg-primary);
+  box-shadow: 0 0 0 1000px var(--color-bg-primary) inset,
+              0 0 var(--space-3) var(--color-accent);
+}
+.form-group {
+    position: relative;
+    margin-block: var(--space-2);
+    width: 100%;
+}
+
+label {
+    position: absolute;
+    pointer-events: none;
+    left: var(--space-2);
+    top: var(--space-3);
+    background-color: transparent;
+    font-size: large;
+    padding: 0 var(--space-2);
+    border-radius: var(--space-2);
+    transition: transform 0.3s ease;
+}
+
+input:focus+label,
+input:not(:placeholder-shown)+label {
+    transform: translateY(-1.4rem) scale(0.8);
+    color: var(--color-accent-hover);
+
+    background-color: var(--color-border-subtle);
+}
+
+.input-Hid-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    gap: 0;
+    position: relative;
+}
+
+.input-Hid-btn input {
+    width: 100%;
+}
+
+.input-Hid-btn button {
+    position: absolute;
+    right: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--space-2);
+    padding: var(--space-2);
+
+}
+
+.input-Hid-btn button svg {
+    stroke: var(--color-accent-hover);
+}
+
+.Continue {
+    width: 100%;
+    padding: var(--space-1);
+    text-align: center;
+    font-size: larger;
+    border-radius: var(--space-2);
+    background-color: var(--color-bg-tertiary);
+    color: var(--color-text-tertiary);
+    margin: var(--space-1);
+}
+
+.Continue:hover {
+    background-color: var(--color-bg-secondary);
+    border-color: var(--color-border-subtle);
+    color: var(--color-accent-hover);
+}
+
+.OR {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 80%;
+    gap: var(--space-4);
+    margin-block-end: auto;
+    color: var(--color-accent);
+}
+
+.OR hr {
+    width: 40%;
+    border: solid 0.1rem;
+}
+
+.error-message {
+    color: var(--color-error);
+    text-shadow: 0 0 var(--space-1) var(--color-error);
+    margin-inline-end: auto;
+    
+    margin-block: 0;
+}
+
+.Continue-with-Google,
+.Log-in{
+    width: 100%;
+    padding: var(--space-1);
+    text-align: center;
+    font-size: larger;
+    border-radius: var(--space-2);
+    background-color: var(--color-bg-tertiary);
+    color: var(--color-text-tertiary);
+    margin: var(--space-1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    transition: 0.4s ease-in-out ; 
+    transform: scale(1);
+}
+
+.Continue-with-Google:hover,
+.Log-in:hover {
+    background-color: var(--color-bg-secondary);
+    border-color: var(--color-border-subtle);
+    color: var(--color-accent-hover);
+}
+
+.google-Logo {
+    width: 2rem;
+    height: auto;
+}
+
+.Other-options {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    width: 80%;
+    margin-block-end: auto;
+}

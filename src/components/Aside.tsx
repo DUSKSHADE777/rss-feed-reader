@@ -89,8 +89,7 @@ export function Aside({
         type="button"
         onClick={() => {
           const current=getSavedFeed()
-          console.log("same objects?", Feed.includes(current[0]))
-          console.log("displayed:", current.length)
+
           setFeed(sorting(current))
           setItems("Saved");
           setSelectedGroupUrl("");
@@ -231,14 +230,12 @@ export function Aside({
                           type="button"
                           className={`options-list-btn`}
                           onClick={() => {
-                            console.log(selected[groupIndex].pinned);
                             const rect = Pin(
                               selected[groupIndex].pinned,
                               group.name,
                               selected,
                             );
 
-                            console.log(rect.map((g) => [g.pinned]));
                             setSelected(rect);
                             setMoreOptions((item) => item.map(() => false));
                           }}

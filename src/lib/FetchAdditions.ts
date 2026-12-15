@@ -15,14 +15,11 @@ export const FetchAdditions = async (url:string) => {
     const items = doc.querySelectorAll("item, entry");
     const sourceName= doc.querySelector("channel > title")?.textContent.trim()
 
-    console.log(items)
     
     const articles= Forming(items,sourceName);
-    console.log(articles)
     return articles;
 
   } catch (error) {
-    console.log(error);
     throw error
 
 

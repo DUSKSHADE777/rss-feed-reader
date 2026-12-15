@@ -53,7 +53,6 @@ export function UploadLink({
     }
     
     const currentFeed=await FetchAdditions(ok)
-    console.log(currentFeed)
     if (currentFeed.length === 0) {
       setStatus("error");
       setError("Couldn't load any articles from this feed");
