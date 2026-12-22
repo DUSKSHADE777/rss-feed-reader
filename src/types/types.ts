@@ -3,6 +3,7 @@ export type PatternType = "Normal" | "Reversed" | "grid";
 export type selectedCategory = "Feed" | "Digest" | "Discover";
 export type Theme = "Dark" | "Light";
 export type   modernity="New" | "Old";
+export type AuthResponse = { ok?: boolean; error?: string };
 export interface feeds {
   title: string;
   link: string;
@@ -31,4 +32,11 @@ export type FeedGroup = {
   sections: Category[];
   newNumber:number;
 
+};
+
+export type FeedGroupSQL = {
+    sourcename:string;
+
+  url: string;
+  pinned: boolean;
 };

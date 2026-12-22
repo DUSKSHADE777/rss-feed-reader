@@ -1,14 +1,14 @@
-import {getUrlFeed} from "./ٍSavedFeeds"
 import { FetchAdditions } from "./FetchAdditions"
-import type { FeedGroup, feeds } from "../types/types"
+import type { FeedGroup, FeedGroupSQL, feeds } from "../types/types"
 import { sorting } from "./Sorting"
 import { FormingRevers } from "./FormingRevers"
+import { GetFeedGroupSQL } from "./GetFeedGroupSQL"
 export async function  Refresh()
 {   
 
 
     const requests: Promise<feeds[] | undefined>[] = []
-    const savedLinks=getUrlFeed()
+    const savedLinks:FeedGroupSQL[]= await GetFeedGroupSQL()??[]
     for(let i=0;i<savedLinks.length;i++)
     {
       requests.push(FetchAdditions(savedLinks[i].url))
@@ -22,7 +22,7 @@ export async function  Refresh()
     {
       const articles = results[i];
       if(articles){
-        aside.push(FormingRevers(articles,savedLinks[i].Sourcename,savedLinks[i].url,savedLinks[i].pinned,savedLinks[i].newNumber))
+        aside.push(FormingRevers(articles,savedLinks[i].sourcename,savedLinks[i].url,savedLinks[i].pinned))
       }
     }
 

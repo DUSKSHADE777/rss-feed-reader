@@ -1,6 +1,7 @@
 import type { FeedGroup } from "../types/types";
-import { getUrlFeed, key } from "./ٍSavedFeeds";
-export function Rename(
+import { GetFeedGroupSQL } from "./GetFeedGroupSQL";
+import {  key } from "./ٍSavedFeeds";
+export async function Rename(
   selected: FeedGroup[],
   SourceName: string,
   RenameInput: string,
@@ -28,9 +29,9 @@ export function Rename(
   );
   statue = "ok";
 
-  const current = getUrlFeed();
+  const current =await GetFeedGroupSQL()??[];
   const FindNameLS = current.map((item) =>
-  item.Sourcename === SourceName ? { ...item, Sourcename: RenameInput } : item,);
+  item.sourcename === SourceName ? { ...item, Sourcename: RenameInput } : item,);
   localStorage.setItem(key, JSON.stringify(FindNameLS));
 
   return { update, statue };

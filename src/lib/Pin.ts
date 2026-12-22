@@ -1,46 +1,18 @@
-import type { FeedGroup } from "../types/types";
-import { getUrlFeed, key } from "./ٍSavedFeeds";
-export function Pin(Pin: boolean, Sourcename: string, Aside: FeedGroup[]):FeedGroup[]{
-  const oldLS = getUrlFeed();
-  if (!Pin) {
-    const firstItemLS = oldLS.find((n) => Sourcename === n.Sourcename);
-    const restItemsLS = oldLS.filter((n) => {
-      return Sourcename !== n.Sourcename;
-    });
-    if (firstItemLS) {
+import type { AuthResponse } from "../types/types"
 
-      const newLS = [{ ...firstItemLS, pinned: true }, ...restItemsLS];
-      localStorage.setItem(key, JSON.stringify(newLS));
-    }
-    const firstItem = Aside.find((i) => Sourcename === i.name);
-    const restItems = Aside.filter((i) => {
-      return Sourcename !== i.name;
-    });
-    if (firstItem) {
-      
-      const newItems = [{ ...firstItem, pinned: true }, ...restItems];
-      return newItems;
-    }
-  } else {
-    const lastItemLS = oldLS.find((n) => Sourcename === n.Sourcename);
-    const restItemsLS = oldLS.filter((n) => {
-      return Sourcename !== n.Sourcename;
-    });
-    if (lastItemLS) {
-      const newLS = [...restItemsLS, { ...lastItemLS, pinned:false}];
-      localStorage.setItem(key, JSON.stringify(newLS));
-    }
-
-    const lastItem = Aside.find((i) => Sourcename === i.name);
-    const restItems = Aside.filter((i) => {
-      return Sourcename !== i.name;
-    });
-
-    if (lastItem) {
-        
-      const newItems = [...restItems, { ...lastItem, pinned: false }];
-      return newItems;
-    }
-  }
-  return Aside
+async function PinFetching(value:boolean,url:string)
+{
+  const result = await fetch("/api/feed-group/pin",{
+    method:"PUT",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({
+      url:url,
+      value:value
+    })
+  })
+  const data:AuthResponse= await result.json()
+  return {status:result.status,data}
+}
+export async function Pin(Pin: boolean, url: string){
+  return PinFetching(!Pin,url)
 }

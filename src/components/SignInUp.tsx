@@ -2,43 +2,80 @@ import { useState, useEffect, useRef } from "react";
 import googleLogo from "../assets/images/icons8-google-50.png";
 import { EmailTest } from "../lib/EmailTest";
 import { PasswordTest } from "../lib/PasswordTest";
+import { SignUp } from "../lib/SignUp";
+import { LogIn } from "../lib/LogIn";
 type SignInUpProps = {
   onClose: () => void;
 };
 
 export function SignInUp({ onClose }: SignInUpProps) {
-  const [Password, setPassword] = useState<string>("");  
+  const [Password, setPassword] = useState<string>("");
   const [Email, setEmail] = useState<string>("");
 
   const [IsSignUp, setIsSignUp] = useState<boolean>(true);
   const [Hid, setHid] = useState<boolean>(true);
   const [ShowError, setShowError] = useState<boolean>(false);
-  
+
   const dialogRef = useRef<HTMLDialogElement>(null);
-  
+  const [status, setStatus] = useState<"idle" | "loading" | "error">("idle");
+  const [SignErrors, setSingError] = useState<string>("");
+
   useEffect(() => {
     const dialog = dialogRef.current;
     if (dialog && !dialog.open) dialog.showModal();
   }, []);
-  
-function handleSubmit(e: React.FormEvent) {
-  e.preventDefault();
-  if (emailResult.statue === "OK" && passwordResult.statue === "OK") {
-    setShowError(false);
-    onClose();           
-  } else {
+
+  async function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    if (emailResult.statue === "OK" && passwordResult.statue === "OK") {
+      if (IsSignUp) {
+        setStatus("loading")
+        const { status, data } = await SignUp(Email, Password);
+        if (status == 201) {
+        setStatus("idle")
+          setSingError("");
+          setShowError(false);
+          onClose();
+        }
+        if (status === 409) {
+          setSingError(
+            data.error ?? "Network error check your connection & try again",
+          );
+        }
+        setSingError(
+          data.error ?? "Network error check your connection & try again",
+        );
+      } else {
+        setStatus("loading")
+        const { status, data } = await LogIn(Email, Password);
+
+        if (status === 201) {
+        setStatus("idle")
+          setSingError("");
+          setShowError(false);
+          onClose();
+          return;
+        }
+        if (status === 401) {
+          setSingError(
+            data.error ?? "Network error check your connection & try again",
+          );
+        }
+      }
+    }
+    setStatus("error")
     setShowError(true);
   }
-}
 
   const emailResult = EmailTest(Email.trim());
-const passwordResult = PasswordTest(Password);
+  const passwordResult = PasswordTest(Password);
   return (
-    <dialog ref={dialogRef} className="Signing-dialog" onCancel={(e) => e.preventDefault()}>
-      <form
-        className="form-content"
-        onSubmit={handleSubmit}
-      >
+    <dialog
+      ref={dialogRef}
+      className="Signing-dialog"
+      onCancel={(e) => e.preventDefault()}
+    >
+      <form className="form-content" onSubmit={handleSubmit}>
         <div className="Sign-in">
           <h1>{IsSignUp ? "Sign up" : "Log in"}</h1>
           <div className="form-group">
@@ -55,7 +92,7 @@ const passwordResult = PasswordTest(Password);
             <label htmlFor="email">Email</label>
           </div>
 
-          {ShowError &&emailResult.errorMessage !== ""&&(
+          {ShowError && emailResult.errorMessage !== "" && (
             <p className="error-message" role="alert">
               {emailResult.errorMessage}
             </p>
@@ -69,7 +106,6 @@ const passwordResult = PasswordTest(Password);
                 value={Password}
                 onChange={(e) => {
                   setPassword(e.target.value);
-
                 }}
                 placeholder=""
               />
@@ -118,16 +154,14 @@ const passwordResult = PasswordTest(Password);
             </button>
           </div>
           <div></div>
-          {ShowError &&passwordResult.errorMessage !== "" &&(
+          {ShowError && passwordResult.errorMessage !== "" && (
             <p className="error-message" role="alert">
               {passwordResult.errorMessage}
             </p>
           )}
-          <button
-            type="submit"
-            className="Continue"
-          >
-            <span>Continue</span>
+          {SignErrors !== "" && <p>{SignErrors}</p>}
+          <button type="submit" className="Continue">
+            <span>{status==="loading"?"...Checking":"Continue"}</span>
           </button>
         </div>
         <div className="OR">
@@ -148,6 +182,12 @@ const passwordResult = PasswordTest(Password);
             type="button"
             onClick={() => {
               setIsSignUp(!IsSignUp);
+              setPassword("");
+              setEmail("");
+              setSingError("");
+              setShowError(false);
+              setStatus("idle")
+              setHid(true)
             }}
             className="Log-in"
           >

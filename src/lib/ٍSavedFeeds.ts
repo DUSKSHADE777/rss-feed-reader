@@ -81,48 +81,6 @@ export function getLastVisit() {
 }
 
 
-
-
-
-
-export const key3 = "Feed";
-
-export function saveFeed(Feed: feeds[]) {
-  const current = getSavedFeed();
-      const update = [...current, ...Feed];
-      localStorage.setItem(key3, JSON.stringify(update));
-
-}
-
-export function getSavedFeed() {
-  try {
-    const savedFeeds = localStorage.getItem(key3);
-    if (savedFeeds !== null) {
-      const TOJSON: feeds[] = JSON.parse(savedFeeds);
-      return TOJSON;
-    } else {
-      throw new Error();
-    }
-  } catch (error) {
-    return [];
-  }
-}
-
-export function Unsave(FeedCard: feeds) {
-  //local storage
-  const current:feeds[]= getSavedFeed();
-
-  localStorage.removeItem(key3);
-  const update = current.filter((item) => {return item.link!== FeedCard.link;})
-    saveFeed(update)
-    return null;
-  }
-
-
-
-
-
-
   const key4="authPromptSeen"
 export function markAuthPromptSeen() {
   try { localStorage.setItem(key4, String(Date.now())) }

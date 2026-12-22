@@ -46,7 +46,7 @@ const newnumbers=RecountingNew(aside)
 });
 /*localStorage.setItem("LastVisit", String(Date.now() - 3*24*60*60*1000))*/
 saveLastVisit()
-localStorage.removeItem("authPromptSeen")
+/*localStorage.removeItem("authPromptSeen")*/
 }
     },[]);
   return (

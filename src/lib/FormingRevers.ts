@@ -1,7 +1,7 @@
 import type { Category, feeds } from "../types/types";
 
 
-export function FormingRevers(array:feeds[],SourceName:string,url:string,pinned:boolean,NewNumber:number)
+export function FormingRevers(array:feeds[],SourceName:string,url:string,pinned:boolean,NewNumber:number=0)
 {
   const Addition: Category[] = [];
    

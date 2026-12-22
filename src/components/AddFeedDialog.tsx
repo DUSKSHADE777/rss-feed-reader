@@ -2,8 +2,8 @@ import { useState } from "react";
 import { FetchAdditions } from "../lib/FetchAdditions";
 import type { feeds ,FeedGroup} from "../types/types";
 import { FormingRevers } from "../lib/FormingRevers";
-import { setUrlFeed}from"../lib/ٍSavedFeeds"
-import { getUrlFeed} from "../lib/ٍSavedFeeds";
+import { GetFeedGroupSQL } from "../lib/GetFeedGroupSQL";
+import { SetFeedGroupSQL } from "../lib/SetFeedGroupSQL";
 type UploadLinkProps = {
   onAdd: (url: string) => Promise<string>;
   setUploadIsOpen: React.Dispatch<React.SetStateAction<boolean>>;
@@ -58,7 +58,7 @@ export function UploadLink({
       setError("Couldn't load any articles from this feed");
       return;
     }
-    const lsArray=getUrlFeed()
+    const lsArray= await GetFeedGroupSQL()??[]
     const check:boolean=lsArray.some((items)=>items.url===ok)
 if(check)
 {
@@ -69,11 +69,11 @@ if(check)
     setStatus("idle")
     setUploadIsOpen(false); 
     setFeed((prev)=>[...prev,...currentFeed])
-    const AsideForming=FormingRevers(currentFeed,currentFeed[0].sourceName,ok,false,0)
-    setUrlFeed(AsideForming.url,AsideForming.name,AsideForming.pinned,AsideForming.newNumber)//localstorage
+    const AsideForming=FormingRevers(currentFeed,currentFeed[0].sourceName,ok,false)
+    const SQLstatus=await SetFeedGroupSQL(AsideForming.url,AsideForming.name,AsideForming.pinned)
+    console.log(SQLstatus)
     setSelected((prev)=>[...prev,AsideForming])//sidebar
-    setValue("")
-    
+    setValue("") 
   }
 
   return (

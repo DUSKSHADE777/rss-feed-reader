@@ -1,6 +1,9 @@
+import { useState,useEffect } from "react";
+import { GetSavedFeedSQL } from "../lib/GetSavedFeedSQL";
 import { Search } from "../lib/Search";
+import { SetSavedFeedSQL } from "../lib/SetSavedFeedSQL";
+import { UnsaveFeedSQL } from "../lib/UnsaveFeedSQL";
 import { getColorByName } from "../lib/getColorByName";
-import { getSavedFeed, saveFeed, Unsave } from "../lib/ٍSavedFeeds";
 import type { Items, PatternType, feeds } from "../types/types";
 
 type FeedCardProps = {
@@ -20,8 +23,21 @@ export function FeedCard({
   Items,
   setFeed,
 }: FeedCardProps) {
+
+
+
+const [saveOperator, setSaveOperator] = useState<boolean>(true);
+const [savedFeeds, setSavedFeeds] = useState<feeds[]>([]);
+useEffect(() => {
+  async function load() {
+    const saved = await GetSavedFeedSQL();                 // طلب واحد
+    setSavedFeeds(saved);
+  }
+  load();
+}, [saveOperator]);
+
   function checkSaved(item: feeds): boolean {
-    return getSavedFeed().some((savedItem) => savedItem.link === item.link);
+   return savedFeeds.some((savedItem) => savedItem.link === item.link);
   }
 
   return (
@@ -124,12 +140,8 @@ export function FeedCard({
                 className={`save-unsave ${checkSaved(item) ? "Selected" : ""}`}
                 disabled={checkSaved(item)}
                 onClick={() => {
-                  saveFeed([item]);
-                  setFeed((prev) =>
-                    prev.map((p) =>
-                      p.link === item.link ? { ...p, saved: true } : p,
-                    ),
-                  );
+                  SetSavedFeedSQL(item)
+                  setSaveOperator(!saveOperator)
                 }}
               >
                 {checkSaved(item) ? "Saved" : "Save"}
@@ -173,7 +185,8 @@ export function FeedCard({
                 type="button"
                 className="save-unsave"
                 onClick={() => {
-                  Unsave(item);
+                  UnsaveFeedSQL(item.link)
+                  setSaveOperator(!saveOperator)
                   setFeed((prev) =>
                     prev.filter((f) => {
                       return f.link !== item.link;

@@ -1,5 +1,4 @@
 
-
 export function GetHoursAgo(date:string)
 {
     const itemTime = new Date(date).getTime() || 0;

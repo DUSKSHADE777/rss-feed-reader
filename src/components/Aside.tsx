@@ -1,11 +1,13 @@
 import { useState, useEffect } from "react";
 import { getColorByName } from "../lib/getColorByName";
-import type { Items, PatternType, feeds, FeedGroup } from "../types/types";
+import type { Items, feeds, FeedGroup } from "../types/types";
 import { RemoveUrlFeed } from "../lib/ٍSavedFeeds";
 import { Pin } from "../lib/Pin";
 import { RenameComponent } from "./Rename";
 import { sorting } from "../lib/Sorting";
-import { getSavedFeed } from "../lib/ٍSavedFeeds";
+import { GetSavedFeedSQL } from "../lib/GetSavedFeedSQL";
+import { GetFeedGroupSQL } from "../lib/GetFeedGroupSQL";
+import { FormingRevers } from "../lib/FormingRevers";
 type AsideProps = {
   setFeed: React.Dispatch<React.SetStateAction<feeds[]>>;
   setItems: React.Dispatch<React.SetStateAction<Items>>;
@@ -50,6 +52,16 @@ export function Aside({
     return () => document.removeEventListener("mousedown", handler);
   }, []);
 
+  async function handleSaved() {
+    const current = await GetSavedFeedSQL();
+    setFeed(sorting(current));
+    // for selection css
+    setItems("Saved");
+    setSelectedGroupUrl("");
+    // to close all lists
+    setOpenCategories((prev) => prev.map(() => false));
+  }
+
   return (
     <aside>
       <button
@@ -88,12 +100,7 @@ export function Aside({
       <button
         type="button"
         onClick={() => {
-          const current=getSavedFeed()
-
-          setFeed(sorting(current))
-          setItems("Saved");
-          setSelectedGroupUrl("");
-          setOpenCategories((prev) => prev.map(() => false));
+          handleSaved();
         }}
         className={`aside-btn ${Items === "Saved" ? "Selected" : ""}`}
       >
@@ -112,7 +119,7 @@ export function Aside({
           <path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z" />
         </svg>{" "}
         <span className="All-saved">
-          <p>Saved</p>
+          <p>Saved Items</p>
         </span>
       </button>
       <hr />
@@ -142,7 +149,7 @@ export function Aside({
                   {selected[groupIndex].newNumber > 0 && (
                     <p>{selected[groupIndex].newNumber}</p>
                   )}
-                  {selected[groupIndex].pinned && (
+                  {group.pinned && (
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
                       width="24"
@@ -229,21 +236,32 @@ export function Aside({
                         <button
                           type="button"
                           className={`options-list-btn`}
-                          onClick={() => {
-                            const rect = Pin(
-                              selected[groupIndex].pinned,
-                              group.name,
-                              selected,
+                          onClick={async () => {
+                            const { status } = await Pin(
+                              group.pinned,
+                              group.url,
                             );
 
-                            setSelected(rect);
+                            if (status === 201) {
+                              setSelected((prev) =>
+                                prev
+                                  .map((item) =>
+                                    item.url === group.url
+                                      ? { ...item, pinned: !item.pinned }
+                                      : item,
+                                  )
+                                  .sort(
+                                    (a, b) =>
+                                      Number(b.pinned) - Number(a.pinned),
+                                  ),
+                              );
+                            }
+
                             setMoreOptions((item) => item.map(() => false));
                           }}
                         >
-                          <p>
-                            {!selected[groupIndex].pinned ? "Pin" : "Pin-off"}
-                          </p>
-                          {!selected[groupIndex].pinned ? (
+                          <p>{!group.pinned ? "Pin" : "Pin-off"}</p>
+                          {!group.pinned ? (
                             <svg
                               xmlns="http://www.w3.org/2000/svg"
                               width="24"
