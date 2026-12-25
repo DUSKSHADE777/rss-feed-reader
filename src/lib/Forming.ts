@@ -1,15 +1,10 @@
 import { GetHoursAgo } from "./GetHoursAgo";
-import type { modernity } from "../types/types";
+import type { feeds, modernity } from "../types/types";
 export function Forming(
   array: NodeListOf<Element>,
   sourceName?: string,
   Categoryname?: string,
-) {
-
-
-
-
-
+) :feeds[]{
 
   const article = Array.from(array).map((item) => {
     const rawDescription =
@@ -47,7 +42,7 @@ export function Forming(
       imageAlt: imageAlt,
       Categoryname: Categoryname || category || "others...",
       Modernity: Modernity,
-      saved:false
+      saved:false,
     };
   });
   return article;

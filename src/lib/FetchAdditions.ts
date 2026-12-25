@@ -21,8 +21,5 @@ export const FetchAdditions = async (url:string) => {
 
   } catch (error) {
     throw error
-
-
-    
   }
 };

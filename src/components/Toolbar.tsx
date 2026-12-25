@@ -13,7 +13,7 @@ type ToolbarProps = {
   totalNew: number;
   setTotalNew: React.Dispatch<React.SetStateAction<number>>;
   Feed: feeds[];
-  lastVisit:number | null
+  lastVisit: Date | null;
 };
 
 export function Toolbar({
@@ -25,7 +25,7 @@ export function Toolbar({
   totalNew,
   setTotalNew,
   Feed,
-  lastVisit
+  lastVisit,
 }: ToolbarProps) {
   return (
     <section>
@@ -143,11 +143,12 @@ export function Toolbar({
             type="button"
             onClick={() => {
               Refresh().then(({ feed, aside }) => {
-                const result=IsNew(feed,lastVisit)
-                const newnumbers=RecountingNew(aside)
-                  setFeed(result.Feed);
-                  setSelected(newnumbers.Group);
-                  setTotalNew(newnumbers.totalNew);
+                const result = IsNew(feed, lastVisit);
+                setFeed(result.Feed);
+                RecountingNew(aside).then((newNumbers) => {
+                  setSelected(newNumbers.Group);
+                  setTotalNew(newNumbers.totalNew);
+                });
               });
             }}
             className="N-R-M"
@@ -173,10 +174,11 @@ export function Toolbar({
           <button
             type="button"
             onClick={() => {
-              const rect = MarkAllRead(Feed, selected);
-              setTotalNew(rect.result.totalNew);
-              setSelected(rect.result.Group);
-              setFeed(rect.FeedMark);
+              MarkAllRead(Feed, selected).then((rect) => {
+                setTotalNew(rect.result.totalNew);
+                setSelected(rect.result.Group);
+                setFeed(rect.FeedMark);
+              });
             }}
             className="N-R-M"
           >

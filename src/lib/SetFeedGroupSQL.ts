@@ -5,7 +5,7 @@ export async function SetFeedGroupSQL(url: string, name: string, pinned: boolean
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
       url: url,
-      name: name,
+      sourcename: name,
       pinned: pinned,
     }),
   });

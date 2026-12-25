@@ -1,38 +1,26 @@
-import type { FeedGroup } from "../types/types";
-import { GetFeedGroupSQL } from "./GetFeedGroupSQL";
-import {  key } from "./ٍSavedFeeds";
+import type { AuthResponse } from "../types/types";
+async function RenameFetching(RenameInput: string, url: string) {
+  const result = await fetch("/api/feed-group/Rename", {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      url: url,
+      name: RenameInput,
+    }),
+  });
+  const data: AuthResponse = await result.json();
+  return { status: result.status, data };
+}
 export async function Rename(
-  selected: FeedGroup[],
-  SourceName: string,
-  RenameInput: string,
-) {
-  let update: FeedGroup[] = selected;
-  let statue: string;
-
-  if (!RenameInput.length) {
-    statue = "This field is empty.";
-    return { update, statue };
-  }
-  if (RenameInput.length < 3) {
-    statue = "Too short should be  3 characters at least.";
-    return { update, statue };
-  }
-
-  const FindName = selected.find((item) => item.name === RenameInput);
-  if (FindName) {
-    statue = "This name is already exist in your list.";
-    return { update, statue };
-  }
-
-  update = selected.map((item) =>
-    item.name === SourceName ? { ...item, name: RenameInput } : item,
-  );
-  statue = "ok";
-
-  const current =await GetFeedGroupSQL()??[];
-  const FindNameLS = current.map((item) =>
-  item.sourcename === SourceName ? { ...item, Sourcename: RenameInput } : item,);
-  localStorage.setItem(key, JSON.stringify(FindNameLS));
-
-  return { update, statue };
+  input: string,
+  url: string,
+): Promise<{ status: number; data: AuthResponse }> {
+  const name = input.trim();
+  if (!name) return { status: 400, data: { error: "This field is empty." } };
+  if (name.length < 3)
+    return {
+      status: 422,
+      data: { error: "Name must be at least 3 characters." },
+    };
+  return RenameFetching(name, url);
 }

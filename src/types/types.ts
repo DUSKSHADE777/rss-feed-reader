@@ -18,6 +18,7 @@ export interface feeds {
   imageAlt: string;
   Modernity:modernity;
   saved:boolean;
+
 }
 
 export interface Category {

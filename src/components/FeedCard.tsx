@@ -1,10 +1,13 @@
-import { useState,useEffect } from "react";
+import { useState, useEffect } from "react";
 import { GetSavedFeedSQL } from "../lib/GetSavedFeedSQL";
 import { Search } from "../lib/Search";
 import { SetSavedFeedSQL } from "../lib/SetSavedFeedSQL";
 import { UnsaveFeedSQL } from "../lib/UnsaveFeedSQL";
 import { getColorByName } from "../lib/getColorByName";
-import type { Items, PatternType, feeds } from "../types/types";
+import type { FeedGroup, Items, PatternType, feeds } from "../types/types";
+import { SetReadFeedsSQL } from "../lib/ SetReadFeedsSQL";
+import { RecountingNew } from "../lib/IsNew";
+import { GetReadFeedsSQL } from "../lib/GetReadFeedsSQL";
 
 type FeedCardProps = {
   Pattern: PatternType;
@@ -13,6 +16,9 @@ type FeedCardProps = {
   setFeed: React.Dispatch<React.SetStateAction<feeds[]>>;
   totalNew: number;
   Items: Items;
+  selected: FeedGroup[];
+  setSelected: React.Dispatch<React.SetStateAction<FeedGroup[]>>;
+  setTotalNew: React.Dispatch<React.SetStateAction<number>>;
 };
 
 export function FeedCard({
@@ -21,25 +27,38 @@ export function FeedCard({
   Feed,
   totalNew,
   Items,
+  selected,
+  setSelected,
+  setTotalNew,
   setFeed,
 }: FeedCardProps) {
+  const [saveOperator, setSaveOperator] = useState<boolean>(true);
+  const [savedFeeds, setSavedFeeds] = useState<feeds[]>([]);
 
+  const [readFeeds, setReadFeeds] = useState<{ link: string }[]>([]);
+  const [readOperator, setReadOperator] = useState<boolean>(true);
 
-
-const [saveOperator, setSaveOperator] = useState<boolean>(true);
-const [savedFeeds, setSavedFeeds] = useState<feeds[]>([]);
-useEffect(() => {
-  async function load() {
-    const saved = await GetSavedFeedSQL();                 // طلب واحد
-    setSavedFeeds(saved);
-  }
-  load();
-}, [saveOperator]);
+  useEffect(() => {
+    async function load() {
+      const saved = await GetSavedFeedSQL();
+      setSavedFeeds(saved);
+    }
+    load();
+  }, [saveOperator]);
+  useEffect(() => {
+    async function load() {
+      const read = await GetReadFeedsSQL();
+      setReadFeeds(read);
+    }
+    load();
+  }, [readOperator]);
 
   function checkSaved(item: feeds): boolean {
-   return savedFeeds.some((savedItem) => savedItem.link === item.link);
+    return savedFeeds.some((savedItem) => savedItem.link === item.link);
   }
-
+  function CheckRead(link: string): boolean {
+    return readFeeds.some((item) => item.link === link);
+  }
   return (
     <section className={`margin-control ${totalNew > 0 ? "" : "extended"}`}>
       <div
@@ -133,15 +152,16 @@ useEffect(() => {
                 {item.sourceName}
               </p>
             )}
-
+          <div className="card-options-div">
             {Items !== "Saved" && (
               <button
                 type="button"
                 className={`save-unsave ${checkSaved(item) ? "Selected" : ""}`}
                 disabled={checkSaved(item)}
                 onClick={() => {
-                  SetSavedFeedSQL(item)
-                  setSaveOperator(!saveOperator)
+                  SetSavedFeedSQL(item);
+
+                  setSaveOperator(!saveOperator);
                 }}
               >
                 {checkSaved(item) ? "Saved" : "Save"}
@@ -185,8 +205,8 @@ useEffect(() => {
                 type="button"
                 className="save-unsave"
                 onClick={() => {
-                  UnsaveFeedSQL(item.link)
-                  setSaveOperator(!saveOperator)
+                  UnsaveFeedSQL(item.link);
+                  setSaveOperator(!saveOperator);
                   setFeed((prev) =>
                     prev.filter((f) => {
                       return f.link !== item.link;
@@ -212,7 +232,39 @@ useEffect(() => {
                 </svg>
               </button>
             )}
+            <button
+              type="button"
+              className={`read-btn ${CheckRead(item.link)?"has-read" : ""}`}
+              disabled={CheckRead(item.link)}
+              onClick={() => {
+                SetReadFeedsSQL(item.link);
+                RecountingNew(selected).then((newNumbers) => {
+                  setSelected(newNumbers.Group);
+                  setTotalNew(newNumbers.totalNew);
+                  setReadOperator(!readOperator);
+                });
+              }}
+            >
+              <span>{CheckRead(item.link) ? "has read" : "mark as read"}</span>
+              {CheckRead(item.link) && (
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" />
+                  <path d="m9 9.5 2 2 4-4" />
+                </svg>
+              )}
+            </button>
 
+            </div>
             {item.Modernity === "New" && (
               <p className="New-FeedCard">
                 {item.Modernity === "New" ? "New" : ""}

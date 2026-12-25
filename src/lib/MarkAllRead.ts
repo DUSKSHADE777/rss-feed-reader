@@ -1,6 +1,7 @@
 import type { FeedGroup, feeds } from "../types/types";
+import { SetReadFeedsSQL } from "./ SetReadFeedsSQL";
 import { RecountingNew } from "./IsNew";
-export function MarkAllRead(FeedMark: feeds[], groupRecount: FeedGroup[]) {
+export async function MarkAllRead(FeedMark: feeds[], groupRecount: FeedGroup[]) {
 
   const links = new Set(FeedMark.map((a) => a.link));
 
@@ -11,11 +12,15 @@ export function MarkAllRead(FeedMark: feeds[], groupRecount: FeedGroup[]) {
     groupRecount.forEach((g) =>
     g.sections.forEach((s) =>
       s.feeds.forEach((f) => {
-        if (links.has(f.link)) f.Modernity = "Old";
+        if (links.has(f.link))
+          {
+            f.Modernity = "Old";
+            SetReadFeedsSQL(f.link)
+          } 
       })
     )
   );
-  const result = RecountingNew(groupRecount);
+  const result =await RecountingNew(groupRecount);
 
   return { result, FeedMark };
 }

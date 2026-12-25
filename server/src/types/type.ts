@@ -10,6 +10,7 @@ export interface FeedSQL {
   categoryName: string;
   imageSrc: string;
   imageAlt: string;
+
 }
 export type FeedGroupSQL = {
   sourcename:string;

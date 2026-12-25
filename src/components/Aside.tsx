@@ -1,13 +1,11 @@
 import { useState, useEffect } from "react";
 import { getColorByName } from "../lib/getColorByName";
 import type { Items, feeds, FeedGroup } from "../types/types";
-import { RemoveUrlFeed } from "../lib/ٍSavedFeeds";
 import { Pin } from "../lib/Pin";
 import { RenameComponent } from "./Rename";
 import { sorting } from "../lib/Sorting";
 import { GetSavedFeedSQL } from "../lib/GetSavedFeedSQL";
-import { GetFeedGroupSQL } from "../lib/GetFeedGroupSQL";
-import { FormingRevers } from "../lib/FormingRevers";
+import { DeleteFeedGroupSQL } from "../lib/DeleteFeedGroupSQL";
 type AsideProps = {
   setFeed: React.Dispatch<React.SetStateAction<feeds[]>>;
   setItems: React.Dispatch<React.SetStateAction<Items>>;
@@ -226,10 +224,9 @@ export function Aside({
                       <RenameComponent
                         OpenRename={OpenRename}
                         setOpenRename={setOpenRename}
-                        groupIndex={groupIndex}
-                        selected={selected}
                         setSelected={setSelected}
                         setMoreOptions={setMoreOptions}
+                        url={group.url}
                       />
                     ) : (
                       <div>
@@ -242,7 +239,7 @@ export function Aside({
                               group.url,
                             );
 
-                            if (status === 201) {
+                            if (status === 200) {
                               setSelected((prev) =>
                                 prev
                                   .map((item) =>
@@ -321,13 +318,9 @@ export function Aside({
                           type="button"
                           className={`options-list-Delete`}
                           onClick={() => {
-                            const rect = RemoveUrlFeed(
-                              group.name,
-                              selected,
-                              Feed,
-                            );
-                            setSelected(rect.item1);
-                            setFeed(rect.item2);
+                           DeleteFeedGroupSQL(group.url)
+                            setSelected((prev)=>prev.filter((item)=>(item.url!==group.url)));
+                            setFeed((prev)=>prev.filter((item)=>(item.sourceName!==group.name)));
                           }}
                         >
                           <p>Delete</p>
