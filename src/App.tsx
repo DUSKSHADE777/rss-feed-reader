@@ -19,7 +19,7 @@ import { ValidateFeed } from "./lib/ValidateFeed";
 import { Refresh } from "./lib/RefreshFeeds";
 import { hasAuthPromptSeen, markAuthPromptSeen } from "./lib/ٍSavedFeeds";
 import { IsNew, RecountingNew } from "./lib/IsNew";
-import { LogOut } from "./lib/LogOut";
+import { LogOut } from "./SQL/LogOut";
 import { Aside } from "./components/Aside";
 import { Header } from "./components/Header";
 import { Footer } from "./components/Footer";
@@ -27,7 +27,7 @@ import { FeedCard } from "./components/FeedCard";
 import { Toolbar } from "./components/Toolbar";
 import { UploadLink } from "./components/AddFeedDialog";
 import { SignInUp } from "./components/SignInUp";
-import { GetBaseline } from "./lib/GetBaseline";
+import { GetBaseline } from "./SQL/GetBaseline";
 
 function App() {
   const [UploadIsOpen, setUploadIsOpen] = useState<boolean>(false);
@@ -41,7 +41,9 @@ function App() {
   const [lastVisit, setLastVisit] = useState<Date | null>(null);
   const [totalNew, setTotalNew] = useState<number>(0);
   const [ShowAuth, setShowAuth] = useState<boolean>(() => !hasAuthPromptSeen());
-
+  const [RefreshError, setRefreshError] = useState<string>("");
+  const [readOperator, setReadOperator] = useState<boolean>(true);
+  const [refreshOperator, setRefreshOperator] = useState<boolean>(true);
   async function HnadleLogOut() {
     await LogOut();
     setFeed([]);
@@ -54,17 +56,22 @@ function App() {
   useEffect(() => {
     GetBaseline().then((Visit) => {
       setLastVisit(Visit);
-      Refresh().then(({ feed, aside }) => {
-        console.log(Visit);
-        const result = IsNew(feed, Visit);
-        setFeed(result.Feed);
-        RecountingNew(aside).then((newNumbers) => {
-          setTotalNew(newNumbers.totalNew);
-          setSelected(newNumbers.Group);
-        });
+      Refresh().then((current) => {
+        if (current.status === 200) {
+          setRefreshError("");
+          const result = IsNew(current.feed, Visit);
+          setFeed(result.Feed);
+          const rect = RecountingNew(current.aside);
+          setTotalNew(rect.totalNew);
+          setSelected(rect.Group);
+        } else {
+          setRefreshError(
+            current.status === 401 ? "Please log in" : "Network Error",
+          );
+        }
       });
     });
-  }, []);
+  }, [refreshOperator]);
 
   return (
     <>
@@ -73,14 +80,17 @@ function App() {
           onClose={() => {
             markAuthPromptSeen();
             setShowAuth(false);
+
           }}
+
+            setRefreshOperator={setRefreshOperator}
+            refreshOperator={refreshOperator} 
         ></SignInUp>
       )}
       <Aside
         setFeed={setFeed}
         setItems={setItems}
         Items={Items}
-        Feed={Feed}
         selected={selected}
         setSelected={setSelected}
       ></Aside>
@@ -105,6 +115,8 @@ function App() {
           totalNew={totalNew}
           setTotalNew={setTotalNew}
           Feed={Feed}
+          readOperator={readOperator}
+          setReadOperator={setReadOperator}
         ></Toolbar>
 
         <FeedCard
@@ -117,6 +129,8 @@ function App() {
           selected={selected}
           setSelected={setSelected}
           setTotalNew={setTotalNew}
+                    readOperator={readOperator}
+          setReadOperator={setReadOperator}
         ></FeedCard>
       </main>
       <Footer></Footer>

@@ -1,6 +1,8 @@
 import type { AuthResponse } from "../types/types";
 async function RenameFetching(RenameInput: string, url: string) {
-  const result = await fetch("/api/feed-group/Rename", {
+
+  try {
+     const result = await fetch("/api/feed-group/Rename", {
     method: "PUT",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
@@ -9,7 +11,15 @@ async function RenameFetching(RenameInput: string, url: string) {
     }),
   });
   const data: AuthResponse = await result.json();
-  return { status: result.status, data };
+  return { status: result.status, data :data};
+ 
+  } catch (error) {
+    console.error(error);
+  return { status:500,data:{error:"Server error"} };
+  }
+
+
+
 }
 export async function Rename(
   input: string,

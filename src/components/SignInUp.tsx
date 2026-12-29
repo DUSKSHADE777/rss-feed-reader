@@ -2,13 +2,15 @@ import { useState, useEffect, useRef } from "react";
 import googleLogo from "../assets/images/icons8-google-50.png";
 import { EmailTest } from "../lib/EmailTest";
 import { PasswordTest } from "../lib/PasswordTest";
-import { SignUp } from "../lib/SignUp";
-import { LogIn } from "../lib/LogIn";
+import { SignUp } from "../SQL/SignUp";
+import { LogIn } from "../SQL/LogIn";
 type SignInUpProps = {
   onClose: () => void;
+          setRefreshOperator:React.Dispatch<React.SetStateAction<boolean>>
+            refreshOperator:boolean
 };
 
-export function SignInUp({ onClose }: SignInUpProps) {
+export function SignInUp({ onClose,refreshOperator,setRefreshOperator }: SignInUpProps) {
   const [Password, setPassword] = useState<string>("");
   const [Email, setEmail] = useState<string>("");
 
@@ -31,7 +33,8 @@ export function SignInUp({ onClose }: SignInUpProps) {
       if (IsSignUp) {
         setStatus("loading")
         const { status, data } = await SignUp(Email, Password);
-        if (status == 201) {
+        if (status == 200) {
+          setRefreshOperator(!refreshOperator)
         setStatus("idle")
           setSingError("");
           setShowError(false);
@@ -49,7 +52,8 @@ export function SignInUp({ onClose }: SignInUpProps) {
         setStatus("loading")
         const { status, data } = await LogIn(Email, Password);
 
-        if (status === 201) {
+        if (status === 200) {
+          setRefreshOperator(!refreshOperator)
         setStatus("idle")
           setSingError("");
           setShowError(false);
@@ -80,6 +84,7 @@ export function SignInUp({ onClose }: SignInUpProps) {
           <h1>{IsSignUp ? "Sign up" : "Log in"}</h1>
           <div className="form-group">
             <input
+            className="input-form"
               type="email"
               id="email"
               autoFocus
@@ -89,7 +94,7 @@ export function SignInUp({ onClose }: SignInUpProps) {
               value={Email}
               placeholder=""
             />
-            <label htmlFor="email">Email</label>
+            <label htmlFor="email" className="form-label">Email</label>
           </div>
 
           {ShowError && emailResult.errorMessage !== "" && (
@@ -103,13 +108,14 @@ export function SignInUp({ onClose }: SignInUpProps) {
               <input
                 type={Hid ? "password" : "text"}
                 id="password"
+                className="input-form"
                 value={Password}
                 onChange={(e) => {
                   setPassword(e.target.value);
                 }}
                 placeholder=""
               />
-              <label htmlFor="password">Password</label>
+              <label htmlFor="password" className="form-label">Password</label>
             </div>
 
             <button

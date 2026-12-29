@@ -11,7 +11,6 @@ export const FetchAdditions = async (url:string) => {
     const text = await res.text();
     const doc = new DOMParser().parseFromString(text, "text/xml");
 
-    
     const items = doc.querySelectorAll("item, entry");
     const sourceName= doc.querySelector("channel > title")?.textContent.trim()
 

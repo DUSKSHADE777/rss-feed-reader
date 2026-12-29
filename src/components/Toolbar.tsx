@@ -2,8 +2,9 @@ import type { FeedGroup, PatternType, feeds } from "../types/types";
 import { sorting } from "../lib/Sorting";
 import { Newest } from "../lib/Newest";
 import { Refresh } from "../lib/RefreshFeeds";
-import { MarkAllRead } from "../lib/MarkAllRead";
+import { MarkAllRead } from "../SQL/MarkAllRead";
 import { IsNew, RecountingNew } from "../lib/IsNew";
+import { useState } from "react";
 type ToolbarProps = {
   setPattern: React.Dispatch<React.SetStateAction<PatternType>>;
   setFeed: React.Dispatch<React.SetStateAction<feeds[]>>;
@@ -14,6 +15,8 @@ type ToolbarProps = {
   setTotalNew: React.Dispatch<React.SetStateAction<number>>;
   Feed: feeds[];
   lastVisit: Date | null;
+  readOperator: boolean;
+  setReadOperator: React.Dispatch<React.SetStateAction<boolean>>;
 };
 
 export function Toolbar({
@@ -26,7 +29,11 @@ export function Toolbar({
   setTotalNew,
   Feed,
   lastVisit,
+  readOperator,
+  setReadOperator
 }: ToolbarProps) {
+  const [ErrorConnection, setErrorConnection] = useState<string>("");
+
   return (
     <section>
       <div className="M-S1-div-1">
@@ -142,13 +149,21 @@ export function Toolbar({
           <button
             type="button"
             onClick={() => {
-              Refresh().then(({ feed, aside }) => {
-                const result = IsNew(feed, lastVisit);
-                setFeed(result.Feed);
-                RecountingNew(aside).then((newNumbers) => {
-                  setSelected(newNumbers.Group);
-                  setTotalNew(newNumbers.totalNew);
-                });
+              Refresh().then((current) => {
+                if (current.status === 200) {
+                  const result = IsNew(current.feed, lastVisit);
+                  setFeed(result.Feed);
+
+                  const rect = RecountingNew(current.aside);
+
+                  setSelected(rect.Group);
+                  setTotalNew(rect.totalNew);
+                  setErrorConnection("");
+                } else {
+                  setErrorConnection(
+                    current.status === 401 ? "Please log in" : "Network Error",
+                  );
+                }
               });
             }}
             className="N-R-M"
@@ -173,12 +188,9 @@ export function Toolbar({
           </button>
           <button
             type="button"
-            onClick={() => {
-              MarkAllRead(Feed, selected).then((rect) => {
-                setTotalNew(rect.result.totalNew);
-                setSelected(rect.result.Group);
-                setFeed(rect.FeedMark);
-              });
+            onClick={async () => {
+              await MarkAllRead(Feed);
+              setReadOperator(!readOperator)
             }}
             className="N-R-M"
           >

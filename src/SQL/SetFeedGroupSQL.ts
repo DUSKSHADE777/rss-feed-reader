@@ -1,6 +1,7 @@
 import type { AuthResponse } from "../types/types";
 export async function SetFeedGroupSQL(url: string, name: string, pinned: boolean) {
-  const result =await fetch("/api/feed-group", {
+  try {
+      const result =await fetch("/api/feed-group", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
@@ -10,5 +11,9 @@ export async function SetFeedGroupSQL(url: string, name: string, pinned: boolean
     }),
   });
   const data:AuthResponse= await result.json()
-  return {status:result.status,data}
+  return {status:result.status,data:data}
+  } catch (error) {
+    console.error(error);
+    return {status:500,data:{error:"Server"}}
+  }
 }

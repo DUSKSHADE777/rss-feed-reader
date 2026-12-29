@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Rename } from "../lib/Rename";
+import { Rename } from "../SQL/Rename";
 import type { AuthResponse, FeedGroup } from "../types/types";
 type RenameComponentProps = {
   setOpenRename: React.Dispatch<React.SetStateAction<boolean>>;
@@ -60,6 +60,9 @@ export function RenameComponent({
               setMoreOptions((prev) => prev.map(() => false));
               setOpenRename(false);
               setRenameInput("");
+            }
+            else{
+              setRenameStatues(updateName.data)
             }
           }}
         >

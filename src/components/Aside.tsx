@@ -1,23 +1,21 @@
 import { useState, useEffect } from "react";
 import { getColorByName } from "../lib/getColorByName";
 import type { Items, feeds, FeedGroup } from "../types/types";
-import { Pin } from "../lib/Pin";
+import { Pin } from "../SQL/Pin";
 import { RenameComponent } from "./Rename";
 import { sorting } from "../lib/Sorting";
-import { GetSavedFeedSQL } from "../lib/GetSavedFeedSQL";
-import { DeleteFeedGroupSQL } from "../lib/DeleteFeedGroupSQL";
+import { GetSavedFeedSQL } from "../SQL/GetSavedFeedSQL";
+import { DeleteFeedGroupSQL } from "../SQL/DeleteFeedGroupSQL";
 type AsideProps = {
   setFeed: React.Dispatch<React.SetStateAction<feeds[]>>;
   setItems: React.Dispatch<React.SetStateAction<Items>>;
   Items: Items;
-  Feed: feeds[];
   selected: FeedGroup[];
   setSelected: React.Dispatch<React.SetStateAction<FeedGroup[]>>;
 };
 
 export function Aside({
   setFeed,
-  Feed,
   setItems,
   Items,
   selected,
@@ -29,7 +27,7 @@ export function Aside({
   const [MoreOptions, setMoreOptions] = useState<boolean[]>(() =>
     new Array(selected.length).fill(false),
   );
-
+  const [ErrorConnection, setErrorConnection] = useState<string>("");
   const [OpenRename, setOpenRename] = useState<boolean>(false);
   const anyMenuOpen = MoreOptions.some(Boolean);
   const [selectedGroupUrl, setSelectedGroupUrl] = useState<string>("");
@@ -52,11 +50,17 @@ export function Aside({
 
   async function handleSaved() {
     const current = await GetSavedFeedSQL();
-    setFeed(sorting(current));
+    if (current.status === 200) {
+      setFeed(sorting(current.data));
+      setErrorConnection("");
+    } else {
+      setErrorConnection("Network error");
+    }
+    
     // for selection css
     setItems("Saved");
-    setSelectedGroupUrl("");
     // to close all lists
+    setSelectedGroupUrl("");
     setOpenCategories((prev) => prev.map(() => false));
   }
 
@@ -97,8 +101,8 @@ export function Aside({
       </button>
       <button
         type="button"
-        onClick={() => {
-          handleSaved();
+        onClick={async() => {
+         await handleSaved();
         }}
         className={`aside-btn ${Items === "Saved" ? "Selected" : ""}`}
       >
@@ -317,10 +321,24 @@ export function Aside({
                         <button
                           type="button"
                           className={`options-list-Delete`}
-                          onClick={() => {
-                           DeleteFeedGroupSQL(group.url)
-                            setSelected((prev)=>prev.filter((item)=>(item.url!==group.url)));
-                            setFeed((prev)=>prev.filter((item)=>(item.sourceName!==group.name)));
+                          onClick={async () => {
+                            const rect = await DeleteFeedGroupSQL(group.url);
+                            if (rect.status === 200) {
+                              setSelected((prev) =>
+                                prev.filter((item) => item.url !== group.url),
+                              );
+                              setFeed((prev) =>
+                                prev.filter(
+                                  (item) => item.sourceName !== group.name,
+                                ),
+                              );
+                              setErrorConnection("");
+                            } else {
+                              setErrorConnection(
+                                rect.data.error ??
+                                  "Server error connection ,check your network & try again",
+                              );
+                            }
                           }}
                         >
                           <p>Delete</p>

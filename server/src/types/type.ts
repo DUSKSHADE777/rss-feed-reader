@@ -17,3 +17,4 @@ export type FeedGroupSQL = {
   url: string;
   pinned: boolean;
 };
+

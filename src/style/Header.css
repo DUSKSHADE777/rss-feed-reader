@@ -110,5 +110,5 @@ header {
 .Search-label svg {
     inset: 0;
     margin: auto;
-     stroke: var(--color-accent);
+    stroke: var(--color-accent);
 }

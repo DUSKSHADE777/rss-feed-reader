@@ -52,7 +52,7 @@
     font-size: xx-large;
 }
 
-.Sign-in input {
+.input-form {
     width: 100%;
     padding: var(--space-2) var(--space-3);
     text-align: center;
@@ -65,19 +65,19 @@
     transition: 0.3s;
 }
 
-.Sign-in input:hover {
+.input-form:hover {
     background-color: var(--color-bg-secondary);
     border-color: var(--color-border-subtle);
     color: var(--color-accent-hover);
 }
 
-input:focus,
-input:not(:placeholder-shown) {
+.input-form:focus,
+.input-form:not(:placeholder-shown) {
     outline: none;
 }
-input:-webkit-autofill,
-input:-webkit-autofill:hover,
-input:-webkit-autofill:focus {
+.input-form:-webkit-autofill,
+.input-form:-webkit-autofill:hover,
+.input-form:-webkit-autofill:focus {
   -webkit-text-fill-color: var(--color-text-primary);
   caret-color: var(--color-bg-primary);
   box-shadow: 0 0 0 1000px var(--color-bg-primary) inset,
@@ -89,7 +89,7 @@ input:-webkit-autofill:focus {
     width: 100%;
 }
 
-label {
+.form-label {
     position: absolute;
     pointer-events: none;
     left: var(--space-2);
@@ -101,8 +101,8 @@ label {
     transition: transform 0.3s ease;
 }
 
-input:focus+label,
-input:not(:placeholder-shown)+label {
+.input-form:focus+label,
+.input-form:not(:placeholder-shown)+label {
     transform: translateY(-1.4rem) scale(0.8);
     color: var(--color-accent-hover);
 

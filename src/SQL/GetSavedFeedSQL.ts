@@ -1,8 +1,9 @@
 import type { feeds } from "../types/types";
-import { GetHoursAgo } from "./GetHoursAgo";
+import { GetHoursAgo } from "../lib/GetHoursAgo";
 export async function GetSavedFeedSQL() {
-  const res = await fetch("/api/saved-feeds");
-  if (!res.ok) return [];
+  try {
+      const res = await fetch("/api/saved-feeds");
+  if (!res.ok) return {status:res.status,data:[]};
   const data = (await res.json()) ?? [];
   const result: feeds[] = [];
   for (let i = 0; i < data.length; i++) {
@@ -24,5 +25,10 @@ export async function GetSavedFeedSQL() {
     result.push(current);
   }
 
-  return result;
+  return {status:res.status,data:result};
+  } catch (error) {
+    console.error(error);
+    return {status:500,data:[]};
+  }
+
 }
